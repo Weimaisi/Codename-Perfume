@@ -1,0 +1,6 @@
+{
+    "name": "Perfume.Gameplay.PlayModeTests",
+    "rootNamespace": "Perfume.Tests",
+    "references": ["Perfume.Core", "Perfume.Presentation", "Perfume.Gameplay"],
+    "optionalUnityReferences": ["TestAssemblies"]
+}

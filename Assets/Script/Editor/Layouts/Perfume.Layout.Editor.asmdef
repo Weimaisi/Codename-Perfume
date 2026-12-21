@@ -1,0 +1,6 @@
+{
+    "name": "Perfume.Layout.Editor",
+    "rootNamespace": "Perfume.Editor",
+    "references": ["Perfume.Core", "Perfume.Data", "Perfume.Presentation", "Perfume.Gameplay"],
+    "includePlatforms": ["Editor"]
+}

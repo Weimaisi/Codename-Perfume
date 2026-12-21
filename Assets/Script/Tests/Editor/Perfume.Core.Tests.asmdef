@@ -1,0 +1,7 @@
+{
+    "name": "Perfume.Core.Tests",
+    "rootNamespace": "Perfume.Tests",
+    "references": ["Perfume.Core", "Perfume.Data", "Perfume.Presentation", "Perfume.Layout.Editor"],
+    "includePlatforms": ["Editor"],
+    "optionalUnityReferences": ["TestAssemblies"]
+}

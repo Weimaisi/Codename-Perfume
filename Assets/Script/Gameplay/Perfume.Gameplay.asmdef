@@ -1,0 +1,5 @@
+{
+    "name": "Perfume.Gameplay",
+    "rootNamespace": "Perfume.Gameplay",
+    "references": ["Perfume.Core", "Perfume.Data", "Perfume.Presentation"]
+}
