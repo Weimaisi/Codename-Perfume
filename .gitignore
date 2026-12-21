@@ -141,3 +141,6 @@ Packages/manifest.json
 Packages/packages-lock.json
 /Packages
 /Docs
+
+# Rider local project settings
+/.idea/
