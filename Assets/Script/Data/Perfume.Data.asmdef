@@ -1,5 +1,0 @@
-{
-    "name": "Perfume.Data",
-    "rootNamespace": "Perfume.Data",
-    "references": ["Perfume.Core"]
-}
