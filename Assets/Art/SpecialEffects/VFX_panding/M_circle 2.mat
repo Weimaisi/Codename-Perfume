@@ -21,21 +21,24 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: M_circle 2
-  m_Shader: {fileID: -6465566751694194690, guid: 43278fb7196234549adb9af34ef814a5, type: 3}
+  m_Shader: {fileID: 211, guid: 0000000000000000f000000000000000, type: 0}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords:
+  - _ALPHABLEND_ON
+  - _COLORCOLOR_ON
+  m_InvalidKeywords:
   - _SURFACE_TYPE_TRANSPARENT
-  m_InvalidKeywords: []
   m_LightmapFlags: 0
   m_EnableInstancingVariants: 0
   m_DoubleSidedGI: 0
-  m_CustomRenderQueue: -1
+  m_CustomRenderQueue: 3000
   stringTagMap:
     RenderType: Transparent
   disabledShaderPasses:
   - DepthOnly
   - SHADOWCASTER
+  - GRABPASS
   m_LockedProperties: 
   m_SavedProperties:
     serializedVersion: 3
@@ -210,7 +213,7 @@ Material:
     - _CastShadows: 0
     - _CenterU: 0.5
     - _CenterV: 0.5
-    - _ColorMode: 0
+    - _ColorMode: 4
     - _Comparison: 8
     - _CubemapScale: 0
     - _Cull: 2
@@ -419,7 +422,7 @@ Material:
     - _Mask_Vspeed: 0
     - _Mask_rotat: 0
     - _Mask_scale: 1
-    - _Mode: 4
+    - _Mode: 2
     - _NormalScale: 0
     - _NormalTexC: 0
     - _NormalTexCV: 0
