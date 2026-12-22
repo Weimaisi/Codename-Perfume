@@ -1,0 +1,50 @@
+using UnityEngine;
+
+public class Player : MonoBehaviour
+{
+    public struct State
+    {
+        public Cell cell;
+        public Vector2Int facing;
+        public int red, yellow, blue;
+
+        public InkColor Color =>
+            (red > 0 ? InkColor.Red : InkColor.None) |
+            (yellow > 0 ? InkColor.Yellow : InkColor.None) |
+            (blue > 0 ? InkColor.Blue : InkColor.None);
+    }
+
+    public State Current { get; private set; }
+
+    public void Enter(Cell cell, Vector2Int direction, bool starting = false)
+    {
+        State next = starting ? default : Current;
+        next.cell = cell;
+        next.facing = direction;
+
+        // 先用进入格子时携带的颜色染色，最后一步颜料也能使用。
+        // 起点同样先记录为已走过的无色格，再领取初始颜料。
+        cell.SetPaint(next.Color);
+        next.red = Mathf.Max(0, next.red - 1);
+        next.yellow = Mathf.Max(0, next.yellow - 1);
+        next.blue = Mathf.Max(0, next.blue - 1);
+
+        // 新颜料从下一格起生效，桶上数字就是可染色的步数。
+        int gain = cell.Amount;
+        switch (cell.Ink)
+        {
+            case InkColor.Red: next.red += gain; break;
+            case InkColor.Yellow: next.yellow += gain; break;
+            case InkColor.Blue: next.blue += gain; break;
+        }
+
+        Restore(next);
+    }
+
+    public void Restore(State state)
+    {
+        Current = state;
+        transform.position = state.cell.transform.position;
+        // TODO：接入角色朝向和移动表现。
+    }
+}

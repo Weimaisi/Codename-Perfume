@@ -144,3 +144,4 @@ Packages/packages-lock.json
 
 # Rider local project settings
 /.idea/
+/.agents
