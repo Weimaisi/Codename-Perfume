@@ -7,6 +7,8 @@ public class Player : MonoBehaviour
         public Cell cell;
         public Vector2Int facing;
         public int red, yellow, blue;
+        // 最近一次拾取后的满格步数随快照恢复，避免撤回时沿用新桶的分格数。
+        public int redTotal, yellowTotal, blueTotal;
 
         public InkColor Color =>
             (red > 0 ? InkColor.Red : InkColor.None) |
@@ -33,9 +35,18 @@ public class Player : MonoBehaviour
         int gain = cell.Amount;
         switch (cell.Ink)
         {
-            case InkColor.Red: next.red += gain; break;
-            case InkColor.Yellow: next.yellow += gain; break;
-            case InkColor.Blue: next.blue += gain; break;
+            case InkColor.Red when gain > 0:
+                next.red += gain;
+                next.redTotal = next.red;
+                break;
+            case InkColor.Yellow when gain > 0:
+                next.yellow += gain;
+                next.yellowTotal = next.yellow;
+                break;
+            case InkColor.Blue when gain > 0:
+                next.blue += gain;
+                next.blueTotal = next.blue;
+                break;
         }
 
         Restore(next);
