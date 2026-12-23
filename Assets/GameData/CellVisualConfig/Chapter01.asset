@@ -58,34 +58,56 @@ MonoBehaviour:
     sprite: {fileID: 21300000, guid: 9500f9fc8912d9d4181187cf8b350b8f, type: 3}
     prefab: {fileID: 0}
     effect: {fileID: 0}
+    scale: 1
+    offset: {x: 0, y: 0}
   yellowInk:
     sprite: {fileID: 21300000, guid: 4f39fafbf14fcf94a982ff2cf60fad01, type: 3}
     prefab: {fileID: 0}
     effect: {fileID: 0}
+    scale: 1
+    offset: {x: 0, y: 0}
   blueInk:
     sprite: {fileID: 21300000, guid: 76349f1598f5aa34ebbe12655c6f04dc, type: 3}
     prefab: {fileID: 0}
     effect: {fileID: 0}
+    scale: 1
+    offset: {x: 0, y: 0}
   orangeTarget:
     sprite: {fileID: 21300000, guid: 8c02d0a819ae30944aa69affc6ac3a2a, type: 3}
     prefab: {fileID: 0}
     effect: {fileID: 0}
+    scale: 1
+    offset: {x: 0, y: 0}
   purpleTarget:
     sprite: {fileID: 21300000, guid: 808108afdde4cce408d412a4f33912db, type: 3}
     prefab: {fileID: 0}
     effect: {fileID: 0}
+    scale: 1
+    offset: {x: 0, y: 0}
   greenTarget:
     sprite: {fileID: 21300000, guid: 433b2e8e89c0d1248be41732a18f12f6, type: 3}
     prefab: {fileID: 0}
     effect: {fileID: 0}
+    scale: 1
+    offset: {x: 0, y: 0}
   puzzle:
     sprite: {fileID: 21300000, guid: 19bde47eca5ed354a84424af10cf6082, type: 3}
     prefab: {fileID: 0}
     effect: {fileID: 0}
+    scale: 1
+    offset: {x: 0, y: 0}
   npc:
     sprite: {fileID: 21300000, guid: 7cee3b458dd4a02439fcd58b362eef90, type: 3}
     prefab: {fileID: 0}
     effect: {fileID: 0}
+    scale: 0.5
+    offset: {x: 0, y: 0}
+  wall:
+    sprite: {fileID: 21300000, guid: 839825ece301d4c48921a18a49a00584, type: 3}
+    prefab: {fileID: 0}
+    effect: {fileID: 0}
+    scale: 0.8
+    offset: {x: 0, y: 0}
   growthDuration: 0.18
   growthCurve:
     serializedVersion: 2

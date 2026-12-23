@@ -32,6 +32,8 @@ public class Level : MonoBehaviour
         cells = GetComponentsInChildren<Cell>();
         foreach (Cell cell in cells)
         {
+            if (cell.IsStart && cell.IsWall)
+                throw new System.InvalidOperationException($"{name} 的 {cell.name} 配置错误：墙体不能作为起点。");
             board.Add(cell.Position, cell);
             cell.Initialize(visualConfig);
             if (cell.IsStart) start = cell;
@@ -55,7 +57,7 @@ public class Level : MonoBehaviour
     {
         if (Won || Mathf.Abs(direction.x) + Mathf.Abs(direction.y) != 1) return false;
         Vector2Int position = Actor.Current.cell.Position + direction;
-        if (!board.TryGetValue(position, out Cell next) || next.HasNPC || next.Paint.HasValue) return false;
+        if (!board.TryGetValue(position, out Cell next) || next.IsBlocked || next.Paint.HasValue) return false;
 
         // 只记录有效移动。每格的颜色同时决定是否走过、是否完成目标。
         var paint = new InkColor?[cells.Length];

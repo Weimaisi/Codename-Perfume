@@ -5,17 +5,111 @@ public class GameUIManager : MonoBehaviour
     [SerializeField] private InkProgressBar redBar;
     [SerializeField] private InkProgressBar yellowBar;
     [SerializeField] private InkProgressBar blueBar;
+    [SerializeField, Min(0f), Tooltip("进度条换行秒数，设为 0 立即补位")]
+    private float rowMoveDuration = 0.18f;
+
+    private RectTransform[] inkRows;
+    private Vector2[] rowPositions;
+    private readonly Vector2[] moveStarts = new Vector2[3];
+    private readonly int[] slots = { -1, -1, -1 };
+    private float moveElapsed;
+    private bool moving;
 
     public void Refresh(int levelNumber, Level level, bool finished)
     {
         if (level == null || level.Actor == null) return;
 
-        Player.State state = level.Actor.Current;
+        RefreshInk(level.Actor.Current);
+
+        // TODO：读取 level.CanUndo 和 level.Won 更新按钮。
+        // finished 表示第三关已完成；撤回或重置后应关闭结算界面。
+    }
+
+    private void RefreshInk(Player.State state)
+    {
+        // 仅首次记录美术排好的行坐标，避免切关或撤回时把补位后的位置当作原始位置。
+        if (inkRows == null)
+        {
+            inkRows = new[]
+            {
+                redBar != null ? redBar.transform as RectTransform : null,
+                yellowBar != null ? yellowBar.transform as RectTransform : null,
+                blueBar != null ? blueBar.transform as RectTransform : null
+            };
+            rowPositions = new Vector2[inkRows.Length];
+            for (int i = 0; i < inkRows.Length; i++)
+                if (inkRows[i] != null) rowPositions[i] = inkRows[i].anchoredPosition;
+        }
+
         if (redBar != null) redBar.Refresh(state.red, state.redTotal);
         if (yellowBar != null) yellowBar.Refresh(state.yellow, state.yellowTotal);
         if (blueBar != null) blueBar.Refresh(state.blue, state.blueTotal);
 
-        // TODO：读取 level.CanUndo 和 level.Won 更新按钮。
-        // finished 表示第三关已完成；撤回或重置后应关闭结算界面。
+        ArrangeRows(Application.isPlaying && isActiveAndEnabled);
+    }
+
+    private void ArrangeRows(bool animate)
+    {
+        // 仅显隐发生变化时重新排版，普通步数刷新不打断正在进行的换行。
+        bool changed = false;
+        for (int i = 0; i < inkRows.Length; i++)
+        {
+            bool visible = inkRows[i] != null && inkRows[i].gameObject.activeSelf;
+            if (visible != (slots[i] >= 0)) changed = true;
+        }
+        if (!changed) return;
+
+        moving = false;
+        moveElapsed = 0f;
+        int slot = inkRows.Length - 1;
+        for (int i = inkRows.Length - 1; i >= 0; i--)
+        {
+            RectTransform row = inkRows[i];
+            if (row == null || !row.gameObject.activeSelf)
+            {
+                slots[i] = -1;
+                continue;
+            }
+            while (slot > i && inkRows[slot] == null) slot--;
+            Vector2 target = rowPositions[slot];
+            Vector2 start = slots[i] >= 0 ? row.anchoredPosition : target;
+            // 新颜色占用旧行时，从下方随原有条一起上移，避免两条叠在同一位置。
+            if (slots[i] < 0 && slot > 0)
+            {
+                for (int j = 0; j < i; j++)
+                    if (slots[j] == slot && inkRows[j] != null && inkRows[j].gameObject.activeSelf)
+                        start = inkRows[j].anchoredPosition + target - rowPositions[slot - 1];
+            }
+            slots[i] = slot--;
+            moveStarts[i] = start;
+            if (animate && rowMoveDuration > 0f && start != target)
+            {
+                row.anchoredPosition = start;
+                moving = true;
+            }
+            else row.anchoredPosition = target;
+        }
+    }
+
+    private void LateUpdate()
+    {
+        if (moving) AdvanceRows(Time.deltaTime);
+    }
+
+    private void OnDisable()
+    {
+        if (moving) AdvanceRows(rowMoveDuration);
+    }
+
+    private void AdvanceRows(float deltaTime)
+    {
+        moveElapsed += deltaTime;
+        moving = moveElapsed < rowMoveDuration;
+        float t = moving ? Mathf.SmoothStep(0f, 1f, moveElapsed / rowMoveDuration) : 1f;
+        for (int i = 0; i < inkRows.Length; i++)
+        {
+            if (slots[i] < 0 || inkRows[i] == null) continue;
+            inkRows[i].anchoredPosition = Vector2.Lerp(moveStarts[i], rowPositions[slots[i]], t);
+        }
     }
 }

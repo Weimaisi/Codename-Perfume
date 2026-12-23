@@ -14,7 +14,7 @@ public enum GroundType
 
 public enum CellType
 {
-    Normal, Ink, Target, Puzzle, NPC
+    Normal, Ink, Target, Puzzle, NPC, Wall
 }
 
 [RequireComponent(typeof(CellVisual))]
@@ -43,6 +43,8 @@ public class Cell : MonoBehaviour
     public Vector2Int Position => new Vector2Int(column, row);
     public bool IsStart => isStart;
     public bool HasNPC => cellType == CellType.NPC;
+    internal bool IsWall => cellType == CellType.Wall;
+    internal bool IsBlocked => HasNPC || IsWall;
     public InkColor Ink => cellType == CellType.Ink ? ink : InkColor.None;
     public int Amount => cellType == CellType.Ink ? amount : 0;
     public InkColor Target => cellType == CellType.Target ? target : InkColor.None;

@@ -21,6 +21,10 @@ public class CellVisualConfig : ScriptableObject
         public GameObject prefab;
         [Tooltip("拾取或达成目标时播放一次")]
         public GameObject effect;
+        [Min(0.01f), Tooltip("相对 ItemVisual 原始大小的缩放倍数，1 保持原大小")]
+        public float scale = 1f;
+        [Tooltip("相对 ItemVisual 原始位置的局部偏移，X 向右，Y 向上")]
+        public Vector2 offset = Vector2.zero;
     }
 
     [Header("染色地块")]
@@ -45,6 +49,7 @@ public class CellVisualConfig : ScriptableObject
     [Header("特殊地块")]
     public VisualData puzzle;
     public VisualData npc;
+    public VisualData wall;
 
     [Header("生长动效")]
     [Min(0)] public float growthDuration = 0.18f;

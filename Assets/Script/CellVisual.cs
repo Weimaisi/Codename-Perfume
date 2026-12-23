@@ -8,15 +8,12 @@ public class CellVisual : MonoBehaviour
     [SerializeField] private SpriteRenderer ground;
     [SerializeField] private SpriteRenderer growth;
     [Header("特殊地块")]
-    [SerializeField] private SpriteRenderer inkVisual;
-    [SerializeField] private SpriteRenderer targetVisual;
-    [SerializeField] private SpriteRenderer puzzleVisual;
-    [SerializeField] private SpriteRenderer npcVisual;
+    [SerializeField] private SpriteRenderer itemVisual;
     [Header("特效挂点")]
     [SerializeField] private Transform effectRoot;
 
     private CellVisualConfig config;
-    private SpriteRenderer marker;
+    private bool hasItem;
     private bool pickup;
     private bool isCorner;
     private GameObject markerEffect;
@@ -35,36 +32,51 @@ public class CellVisual : MonoBehaviour
         isCorner = shape != GroundType.Normal;
         ground.flipX = shape == GroundType.TopRight || shape == GroundType.BottomRight;
         ground.flipY = shape == GroundType.BottomLeft || shape == GroundType.BottomRight;
-        inkVisual.gameObject.SetActive(false);
-        targetVisual.gameObject.SetActive(false);
-        puzzleVisual.gameObject.SetActive(false);
-        npcVisual.gameObject.SetActive(false);
+        // 兼容已简化层级但尚未绑定引用的 Cell，仅在初始化时查找。
+        if (itemVisual == null)
+        {
+            Transform item = transform.Find("ItemVisual");
+            if (item != null) itemVisual = item.GetComponent<SpriteRenderer>();
+        }
+        if (effectRoot == null) effectRoot = transform.Find("EffectRoot");
+        if (itemVisual == null || effectRoot == null)
+            throw new System.InvalidOperationException($"{name} 缺少 ItemVisual 的 SpriteRenderer 或 EffectRoot 挂点。");
+        itemVisual.gameObject.SetActive(false);
         effectRoot.gameObject.SetActive(true);
 
         pickup = type == CellType.Ink || type == CellType.Puzzle;
         switch (type)
         {
-            case CellType.Ink: Bind(inkVisual, config.GetInk(ink)); break;
-            case CellType.Target: Bind(targetVisual, config.GetTarget(target)); break;
-            case CellType.Puzzle: Bind(puzzleVisual, config.puzzle); break;
-            case CellType.NPC: Bind(npcVisual, config.npc, customNPC); break;
+            case CellType.Ink: Bind(config.GetInk(ink)); break;
+            case CellType.Target: Bind(config.GetTarget(target)); break;
+            case CellType.Puzzle: Bind(config.puzzle); break;
+            case CellType.NPC: Bind(config.npc, customNPC); break;
+            case CellType.Wall: Bind(config.wall); break;
         }
     }
 
     // 固定道具只创建一次，撤回时直接恢复挂点。
-    private void Bind(SpriteRenderer node, CellVisualConfig.VisualData data, GameObject custom = null)
+    private void Bind(CellVisualConfig.VisualData data, GameObject custom = null)
     {
-        marker = node;
+        hasItem = true;
         markerEffect = data?.effect;
+        // 只在首次绑定时应用相对变换，撤回和重置时不重复叠加。
+        Transform item = itemVisual.transform;
+        if (data != null)
+        {
+            item.localScale *= data.scale > 0f ? data.scale : 1f;
+            item.localPosition += (Vector3)data.offset;
+        }
+
         GameObject prefab = custom != null ? custom : data?.prefab;
-        node.sprite = prefab == null ? data?.sprite : null;
-        node.enabled = node.sprite != null;
-        if (prefab != null) Instantiate(prefab, node.transform, false);
+        itemVisual.sprite = prefab == null ? data?.sprite : null;
+        itemVisual.enabled = itemVisual.sprite != null;
+        if (prefab != null) Instantiate(prefab, item, false);
     }
 
     internal void Refresh(InkColor? paint, bool firstVisit, bool completed)
     {
-        if (marker != null) marker.gameObject.SetActive(!pickup || !paint.HasValue);
+        itemVisual.gameObject.SetActive(hasItem && (!pickup || !paint.HasValue));
         if (!firstVisit) ClearEffects();
         StopGrowth();
 
