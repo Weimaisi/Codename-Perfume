@@ -15,6 +15,7 @@ public class CellVisual : MonoBehaviour
     private CellVisualConfig config;
     private bool hasItem;
     private bool pickup;
+    private bool canGrow;
     private bool isCorner;
     private GameObject markerEffect;
     private GameObject growthInstance;
@@ -45,6 +46,8 @@ public class CellVisual : MonoBehaviour
         effectRoot.gameObject.SetActive(true);
 
         pickup = type == CellType.Ink || type == CellType.Puzzle;
+        // 拼图拾取后按普通格生长，颜料桶只保留地面表现。
+        canGrow = type == CellType.Normal || type == CellType.Puzzle;
         switch (type)
         {
             case CellType.Ink: Bind(config.GetInk(ink)); break;
@@ -88,7 +91,7 @@ public class CellVisual : MonoBehaviour
             ground.sprite = isCorner
                 ? data?.cornerGround ?? data?.ground : data?.ground;
             ground.enabled = ground.sprite != null;
-            SetGrowth(data);
+            SetGrowth(canGrow ? data : null);
             if (firstVisit)
             {
                 paintEffect = PlayEffect(data?.paintEffect);
