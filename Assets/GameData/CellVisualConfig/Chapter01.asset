@@ -1,0 +1,114 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d4acd339113e01647ba06851164a7a9c, type: 3}
+  m_Name: Chapter01
+  m_EditorClassIdentifier: 
+  red:
+    ground: {fileID: 21300000, guid: 109ace473ac42634d9426ce7e384b8c5, type: 3}
+    cornerGround: {fileID: 21300000, guid: 94dd5662c4436f14796e02812d7db5b2, type: 3}
+    growth: {fileID: 21300000, guid: 2c170efa53db4da4489d91c478cf6bdb, type: 3}
+    growthPrefab: {fileID: 0}
+    paintEffect: {fileID: 0}
+  yellow:
+    ground: {fileID: 21300000, guid: 70cd7dd70e0843e49b6bdb12d3e4b915, type: 3}
+    cornerGround: {fileID: 21300000, guid: 26954500d3b318a4a890d7d8da47d96d, type: 3}
+    growth: {fileID: 21300000, guid: 938bb82e869998c458719373fa478200, type: 3}
+    growthPrefab: {fileID: 0}
+    paintEffect: {fileID: 0}
+  blue:
+    ground: {fileID: 21300000, guid: 2c9fe864c8cd1694ea222f264d9182f3, type: 3}
+    cornerGround: {fileID: 21300000, guid: e86c38e0bed494c4cac1c4793403f511, type: 3}
+    growth: {fileID: 21300000, guid: d752af39ca9d8e5409301dac9e7daf2a, type: 3}
+    growthPrefab: {fileID: 0}
+    paintEffect: {fileID: 0}
+  orange:
+    ground: {fileID: 21300000, guid: 4692b157a75ff9a45b641e0def8e6874, type: 3}
+    cornerGround: {fileID: 21300000, guid: df185fdc34e5212408cf8f1ee4e8be00, type: 3}
+    growth: {fileID: 21300000, guid: 219a01ead08336f46aefeb72cb820c88, type: 3}
+    growthPrefab: {fileID: 0}
+    paintEffect: {fileID: 0}
+  purple:
+    ground: {fileID: 21300000, guid: deb0d61ecbeb4304daf4c0fa9ee8dbed, type: 3}
+    cornerGround: {fileID: 21300000, guid: a847e32928d71534db5d93914fc46129, type: 3}
+    growth: {fileID: 21300000, guid: 52564653466d34640a30fb1cb5aa6057, type: 3}
+    growthPrefab: {fileID: 0}
+    paintEffect: {fileID: 0}
+  green:
+    ground: {fileID: 21300000, guid: 4ef38bbee2aa8084da372498ab5b5ab2, type: 3}
+    cornerGround: {fileID: 21300000, guid: ffde008cbe21b5c4d9726e894904d016, type: 3}
+    growth: {fileID: 21300000, guid: e28d70ed47a11774797389f79acc1f4f, type: 3}
+    growthPrefab: {fileID: 0}
+    paintEffect: {fileID: 0}
+  brown:
+    ground: {fileID: 0}
+    cornerGround: {fileID: 0}
+    growth: {fileID: 0}
+    growthPrefab: {fileID: 0}
+    paintEffect: {fileID: 0}
+  redInk:
+    sprite: {fileID: 21300000, guid: 9500f9fc8912d9d4181187cf8b350b8f, type: 3}
+    prefab: {fileID: 0}
+    effect: {fileID: 0}
+  yellowInk:
+    sprite: {fileID: 21300000, guid: 4f39fafbf14fcf94a982ff2cf60fad01, type: 3}
+    prefab: {fileID: 0}
+    effect: {fileID: 0}
+  blueInk:
+    sprite: {fileID: 21300000, guid: 76349f1598f5aa34ebbe12655c6f04dc, type: 3}
+    prefab: {fileID: 0}
+    effect: {fileID: 0}
+  orangeTarget:
+    sprite: {fileID: 21300000, guid: 8c02d0a819ae30944aa69affc6ac3a2a, type: 3}
+    prefab: {fileID: 0}
+    effect: {fileID: 0}
+  purpleTarget:
+    sprite: {fileID: 21300000, guid: 808108afdde4cce408d412a4f33912db, type: 3}
+    prefab: {fileID: 0}
+    effect: {fileID: 0}
+  greenTarget:
+    sprite: {fileID: 21300000, guid: 433b2e8e89c0d1248be41732a18f12f6, type: 3}
+    prefab: {fileID: 0}
+    effect: {fileID: 0}
+  puzzle:
+    sprite: {fileID: 21300000, guid: 19bde47eca5ed354a84424af10cf6082, type: 3}
+    prefab: {fileID: 0}
+    effect: {fileID: 0}
+  npc:
+    sprite: {fileID: 21300000, guid: 7cee3b458dd4a02439fcd58b362eef90, type: 3}
+    prefab: {fileID: 0}
+    effect: {fileID: 0}
+  growthDuration: 0.18
+  growthCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  effectLifetime: 3

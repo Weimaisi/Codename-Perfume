@@ -1,0 +1,100 @@
+using System.Collections.Generic;
+using UnityEngine;
+
+public class Level : MonoBehaviour
+{
+    [SerializeField, Tooltip("本关所有格子共用的章节美术资源")]
+    private CellVisualConfig visualConfig;
+    [SerializeField, Tooltip("从起点依次移动，UDLR 对应上下左右")]
+    private string hintRoute;
+    public string HintRoute => hintRoute;
+
+    private readonly Dictionary<Vector2Int, Cell> board = new Dictionary<Vector2Int, Cell>();
+    private readonly Stack<Snapshot> history = new Stack<Snapshot>();
+    private Cell[] cells;
+    private Cell start;
+    private Cell npcCell;
+    public Player Actor { get; private set; }
+    public bool Won { get; private set; }
+    public bool CanUndo => history.Count > 0;
+
+    private struct Snapshot
+    {
+        public Player.State player;
+        public InkColor?[] paint;
+    }
+
+    public void Initialize()
+    {
+        if (visualConfig == null)
+            throw new System.InvalidOperationException($"{name} 未绑定 Visual Config。");
+        Actor = GetComponentInChildren<Player>();
+        cells = GetComponentsInChildren<Cell>();
+        foreach (Cell cell in cells)
+        {
+            board.Add(cell.Position, cell);
+            cell.Initialize(visualConfig);
+            if (cell.IsStart) start = cell;
+            if (!cell.HasNPC) continue;
+            if (npcCell != null || cell.IsStart || cell.Target != InkColor.None)
+                throw new System.InvalidOperationException($"{name} 的 {cell.name} 配置错误：每关最多一个 NPC，且不能占用起点或目标格。");
+            npcCell = cell;
+        }
+        Restart();
+    }
+
+    public void Restart()
+    {
+        history.Clear();
+        foreach (Cell cell in cells) cell.SetPaint(null);
+        Actor.Enter(start, Vector2Int.down, true);
+        Won = CheckWin();
+    }
+
+    public bool Move(Vector2Int direction)
+    {
+        if (Won || Mathf.Abs(direction.x) + Mathf.Abs(direction.y) != 1) return false;
+        Vector2Int position = Actor.Current.cell.Position + direction;
+        if (!board.TryGetValue(position, out Cell next) || next.HasNPC || next.Paint.HasValue) return false;
+
+        // 只记录有效移动。每格的颜色同时决定是否走过、是否完成目标。
+        var paint = new InkColor?[cells.Length];
+        for (int i = 0; i < cells.Length; i++) paint[i] = cells[i].Paint;
+        history.Push(new Snapshot { player = Actor.Current, paint = paint });
+        Actor.Enter(next, direction);
+        Won = CheckWin();
+        return true;
+    }
+
+    public bool Undo()
+    {
+        if (!CanUndo) return false;
+        Snapshot previous = history.Pop();
+        for (int i = 0; i < cells.Length; i++) cells[i].SetPaint(previous.paint[i]);
+        Actor.Restore(previous.player);
+        Won = CheckWin();
+        return true;
+    }
+
+    private bool CheckWin()
+    {
+        if (!AllGoalsReached()) return false;
+        if (npcCell == null) return true;
+
+        // 用逻辑坐标判断四向相邻，不受美术位置偏移影响。
+        Vector2Int offset = Actor.Current.cell.Position - npcCell.Position;
+        return Mathf.Abs(offset.x) + Mathf.Abs(offset.y) == 1;
+    }
+
+    private bool AllGoalsReached()
+    {
+        bool hasGoal = false;
+        foreach (Cell cell in cells)
+        {
+            if (cell.Target == InkColor.None) continue;
+            hasGoal = true;
+            if (!cell.Completed) return false;
+        }
+        return hasGoal;
+    }
+}

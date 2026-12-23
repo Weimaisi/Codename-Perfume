@@ -144,3 +144,9 @@ Packages/packages-lock.json
 
 # Rider local project settings
 /.idea/
+/.agents
+
+# Local M Studio hierarchy editor plugin
+/Assets/M Studio.meta
+/Assets/M Studio/Colourful Hierarchy Category GameObject/
+/Assets/M Studio/Colourful Hierarchy Category GameObject.meta
