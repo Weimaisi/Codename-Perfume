@@ -25,8 +25,12 @@ public class Player : MonoBehaviour
         next.facing = direction;
 
         // 先用进入格子时携带的颜色染色，最后一步颜料也能使用。
-        // 起点同样先记录为已走过的无色格，再领取初始颜料。
-        cell.SetPaint(next.Color);
+        cell.SetPaint(next.Color, direction);
+        if (starting)
+        {
+            Restore(next);
+            return;
+        }
         next.red = Mathf.Max(0, next.red - 1);
         next.yellow = Mathf.Max(0, next.yellow - 1);
         next.blue = Mathf.Max(0, next.blue - 1);

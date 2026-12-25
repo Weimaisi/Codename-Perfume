@@ -72,22 +72,61 @@ MonoBehaviour:
     effect: {fileID: 0}
     scale: 1
     offset: {x: 0, y: 0}
+  redGround:
+    solid: {fileID: 21300000, guid: 759e08cf327394549b2f583c537bf04e, type: 3}
+    transitions:
+    - source: 2
+      fromLeft: {fileID: 21300000, guid: 03b94bf58942f51469bc4a7adb62b51f, type: 3}
+      fromRight: {fileID: 21300000, guid: 414a900485c1bc949a4fdcf98576153a, type: 3}
+      fromTop: {fileID: 21300000, guid: 5b08c474fc0c3104997940388e3e8066, type: 3}
+      fromBottom: {fileID: 21300000, guid: b8715e86a0e6d8b42bf816e8b191f56c, type: 3}
+    - source: 4
+      fromLeft: {fileID: 21300000, guid: 7c68a6851237a674884ae77837750754, type: 3}
+      fromRight: {fileID: 21300000, guid: bf75ce6ef5d710541b1c3fe68078dac5, type: 3}
+      fromTop: {fileID: 21300000, guid: dbbd49d8c4dfa9d4c8920321c3a0a9b6, type: 3}
+      fromBottom: {fileID: 21300000, guid: 47d2db0776cf1fe46801eb906f164e63, type: 3}
+  yellowGround:
+    solid: {fileID: 21300000, guid: d96055fe99f03724695ab3bb1b9757ae, type: 3}
+    transitions:
+    - source: 1
+      fromLeft: {fileID: 21300000, guid: 2d187e0215705954bb74dfd566474c69, type: 3}
+      fromRight: {fileID: 21300000, guid: fc3d8e765ca438a48a2139271358fdb2, type: 3}
+      fromTop: {fileID: 21300000, guid: 916bd7f6c882b74498ccdfb301f2b906, type: 3}
+      fromBottom: {fileID: 21300000, guid: 5628e09ab59cb584c8fb14fcfa90c058, type: 3}
+    - source: 4
+      fromLeft: {fileID: 21300000, guid: 5d9bfd4fb73d0d4489897bc395dbffec, type: 3}
+      fromRight: {fileID: 21300000, guid: c57a2ef9308d172428fd1285bb64a25a, type: 3}
+      fromTop: {fileID: 21300000, guid: f246195ff5cbeb24594c3268ff797985, type: 3}
+      fromBottom: {fileID: 21300000, guid: acde9a09619571d47a3ed5483edd33bd, type: 3}
+  blueGround:
+    solid: {fileID: 21300000, guid: 462dd5fba34222d469057b0dbd8270ed, type: 3}
+    transitions:
+    - source: 1
+      fromLeft: {fileID: 21300000, guid: b37f5fbe25123ad49843f7c3a8e7d889, type: 3}
+      fromRight: {fileID: 21300000, guid: 4d0c6786b06f1e44d909fd247da189f8, type: 3}
+      fromTop: {fileID: 21300000, guid: ed155eecc4d4f4a4788e14bb60a5f571, type: 3}
+      fromBottom: {fileID: 21300000, guid: 63f4c5523c1236d429fee51a46869765, type: 3}
+    - source: 2
+      fromLeft: {fileID: 21300000, guid: ab29b18b74d7503418c7f0e2b0eb07e5, type: 3}
+      fromRight: {fileID: 21300000, guid: 2af6692f1ebf7824eb7cf02e78c701de, type: 3}
+      fromTop: {fileID: 21300000, guid: 282570c2382844b43a8c1b3fe5155eb0, type: 3}
+      fromBottom: {fileID: 21300000, guid: 3d95aa91531e2b842b81e7a23c0c1404, type: 3}
   orangeTarget:
     sprite: {fileID: 21300000, guid: 8c02d0a819ae30944aa69affc6ac3a2a, type: 3}
     prefab: {fileID: 0}
-    effect: {fileID: 0}
+    effect: {fileID: 145502133398584038, guid: 57c2802f560710247964bf8b812567e6, type: 3}
     scale: 1
     offset: {x: 0, y: 0}
   purpleTarget:
     sprite: {fileID: 21300000, guid: 808108afdde4cce408d412a4f33912db, type: 3}
     prefab: {fileID: 0}
-    effect: {fileID: 0}
+    effect: {fileID: 544437629821894977, guid: f51cf0e36b443c24e81e7a1b8fd0eae9, type: 3}
     scale: 1
     offset: {x: 0, y: 0}
   greenTarget:
     sprite: {fileID: 21300000, guid: 433b2e8e89c0d1248be41732a18f12f6, type: 3}
     prefab: {fileID: 0}
-    effect: {fileID: 0}
+    effect: {fileID: 1233598242246332673, guid: 0842cba321bd5a442b786223db0eb3b5, type: 3}
     scale: 1
     offset: {x: 0, y: 0}
   puzzle:

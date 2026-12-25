@@ -2,11 +2,15 @@ using UnityEngine;
 
 public class GameUIManager : MonoBehaviour
 {
+    [Header("颜料进度条设置")]
     [SerializeField] private InkProgressBar redBar;
     [SerializeField] private InkProgressBar yellowBar;
     [SerializeField] private InkProgressBar blueBar;
     [SerializeField, Min(0f), Tooltip("进度条换行秒数，设为 0 立即补位")]
     private float rowMoveDuration = 0.18f;
+
+    [Header("节点环设置")]
+    [SerializeField] private NodeRingPanel nodeRingPanel;
 
     private RectTransform[] inkRows;
     private Vector2[] rowPositions;
@@ -20,6 +24,7 @@ public class GameUIManager : MonoBehaviour
         if (level == null || level.Actor == null) return;
 
         RefreshInk(level.Actor.Current);
+        if (nodeRingPanel != null) nodeRingPanel.Refresh(level);
 
         // TODO：读取 level.CanUndo 和 level.Won 更新按钮。
         // finished 表示第三关已完成；撤回或重置后应关闭结算界面。

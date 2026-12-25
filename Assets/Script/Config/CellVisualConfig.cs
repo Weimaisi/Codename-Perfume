@@ -27,6 +27,20 @@ public class CellVisualConfig : ScriptableObject
         public Vector2 offset = Vector2.zero;
     }
 
+    [System.Serializable]
+    public class InkGround
+    {
+        public Sprite solid;
+        public InkTransition[] transitions;
+    }
+
+    [System.Serializable]
+    public class InkTransition
+    {
+        public InkColor source;
+        public Sprite fromLeft, fromRight, fromTop, fromBottom;
+    }
+
     [Header("染色地块")]
     public PaintData red;
     public PaintData yellow;
@@ -40,6 +54,11 @@ public class CellVisualConfig : ScriptableObject
     public VisualData redInk;
     public VisualData yellowInk;
     public VisualData blueInk;
+
+    [Header("拾取后的桶地面（按玩家来源方向）")]
+    public InkGround redGround;
+    public InkGround yellowGround;
+    public InkGround blueGround;
 
     [Header("目标（完成后保留）")]
     public VisualData orangeTarget;
@@ -81,6 +100,24 @@ public class CellVisualConfig : ScriptableObject
             case InkColor.Blue: return blueInk;
             default: return null;
         }
+    }
+
+    internal Sprite GetInkGround(InkColor bucket, InkColor paint, Vector2Int direction)
+    {
+        InkGround ground = bucket == InkColor.Red ? redGround :
+            bucket == InkColor.Yellow ? yellowGround : blueGround;
+        // 去掉桶色后仅匹配单一原色，其余情况使用桶的纯色图。
+        InkColor source = paint & ~bucket;
+        foreach (var entry in ground.transitions)
+        {
+            if (entry.source != source) continue;
+            if (direction.x > 0) return entry.fromLeft;
+            if (direction.x < 0) return entry.fromRight;
+            // 行号向下递增。
+            if (direction.y > 0) return entry.fromTop;
+            if (direction.y < 0) return entry.fromBottom;
+        }
+        return ground.solid;
     }
 
     public VisualData GetTarget(InkColor color)

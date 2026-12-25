@@ -11,6 +11,8 @@ public class Level : MonoBehaviour
 
     private readonly Dictionary<Vector2Int, Cell> board = new Dictionary<Vector2Int, Cell>();
     private readonly Stack<Snapshot> history = new Stack<Snapshot>();
+    private readonly List<Cell> targets = new List<Cell>();
+    internal IReadOnlyList<Cell> Targets => targets;
     private Cell[] cells;
     private Cell start;
     private Cell npcCell;
@@ -36,6 +38,7 @@ public class Level : MonoBehaviour
                 throw new System.InvalidOperationException($"{name} 的 {cell.name} 配置错误：墙体不能作为起点。");
             board.Add(cell.Position, cell);
             cell.Initialize(visualConfig);
+            if (cell.Target != InkColor.None) targets.Add(cell);
             if (cell.IsStart) start = cell;
             if (!cell.HasNPC) continue;
             if (npcCell != null || cell.IsStart || cell.Target != InkColor.None)

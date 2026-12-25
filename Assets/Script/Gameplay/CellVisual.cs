@@ -17,6 +17,7 @@ public class CellVisual : MonoBehaviour
     private bool pickup;
     private bool canGrow;
     private bool isCorner;
+    private InkColor bucket;
     private GameObject markerEffect;
     private GameObject growthInstance;
     private GameObject paintEffect;
@@ -29,6 +30,9 @@ public class CellVisual : MonoBehaviour
         InkColor ink, InkColor target, GameObject customNPC)
     {
         config = chapter;
+        bucket = ink;
+        // 桶的方向图已按来源绘制，圆角翻转会颠倒来色方向。
+        if (type == CellType.Ink) shape = GroundType.Normal;
         originalScale = growth.transform.localScale;
         isCorner = shape != GroundType.Normal;
         ground.flipX = shape == GroundType.TopRight || shape == GroundType.BottomRight;
@@ -77,10 +81,10 @@ public class CellVisual : MonoBehaviour
         if (prefab != null) Instantiate(prefab, item, false);
     }
 
-    internal void Refresh(InkColor? paint, bool firstVisit, bool completed)
+    internal void Refresh(InkColor? paint, bool firstVisit, bool completed, Vector2Int direction)
     {
         itemVisual.gameObject.SetActive(hasItem && (!pickup || !paint.HasValue));
-        if (!firstVisit) ClearEffects();
+        if (!firstVisit && (!completed || displayed != paint)) ClearEffects();
         StopGrowth();
 
         // 撤回时整盘都会刷新，未变化的格子保留原有生长物实例。
@@ -88,14 +92,16 @@ public class CellVisual : MonoBehaviour
         {
             displayed = paint;
             var data = config.GetPaint(paint.GetValueOrDefault());
-            ground.sprite = isCorner
-                ? data?.cornerGround ?? data?.ground : data?.ground;
+            // 一笔画不重复入格，撤回后仍经过的桶保留首次入格时选定的图。
+            ground.sprite = bucket != InkColor.None && paint.HasValue
+                ? config.GetInkGround(bucket, paint.Value, direction)
+                : isCorner ? data?.cornerGround ?? data?.ground : data?.ground;
             ground.enabled = ground.sprite != null;
             SetGrowth(canGrow ? data : null);
             if (firstVisit)
             {
                 paintEffect = PlayEffect(data?.paintEffect);
-                if (pickup || completed) interactionEffect = PlayEffect(markerEffect);
+                if (pickup || completed) interactionEffect = PlayEffect(markerEffect, completed);
                 if ((growth.enabled || growthInstance != null) && config.growthDuration > 0 && isActiveAndEnabled)
                     animationRoutine = StartCoroutine(AnimateGrowth());
             }
@@ -137,10 +143,27 @@ public class CellVisual : MonoBehaviour
         growth.transform.localScale = originalScale;
     }
 
-    private GameObject PlayEffect(GameObject prefab)
+    private GameObject PlayEffect(GameObject prefab, bool targetCompleted = false)
     {
         if (prefab == null) return null;
         GameObject instance = Instantiate(prefab, effectRoot, false);
+        if (targetCompleted)
+        {
+            // 圆环预制体保留了场景摆放坐标，按实际目标图案定位，避免叠加挂点偏移。
+            instance.transform.position = itemVisual.transform.position;
+            foreach (var particles in instance.GetComponentsInChildren<ParticleSystem>())
+            {
+                var main = particles.main;
+                main.loop = false;
+                main.scalingMode = ParticleSystemScalingMode.Hierarchy;
+                // 主、子粒子都排在目标图案上方一层，避免与主角同序。
+                if (particles.TryGetComponent(out ParticleSystemRenderer particleRenderer))
+                {
+                    particleRenderer.sortingLayerID = itemVisual.sortingLayerID;
+                    particleRenderer.sortingOrder = itemVisual.sortingOrder + 1;
+                }
+            }
+        }
         Destroy(instance, config.effectLifetime);
         return instance;
     }

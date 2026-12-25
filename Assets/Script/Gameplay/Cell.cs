@@ -59,10 +59,12 @@ public class Cell : MonoBehaviour
         visual.Initialize(config, cellType, groundType, Ink, Target, customNPC);
     }
 
-    public void SetPaint(InkColor? color)
+    public void SetPaint(InkColor? color) => SetPaint(color, default);
+
+    internal void SetPaint(InkColor? color, Vector2Int direction)
     {
         bool firstVisit = !Paint.HasValue && color.HasValue;
         Paint = color;
-        visual.Refresh(color, firstVisit, Completed);
+        visual.Refresh(color, firstVisit, Completed, direction);
     }
 }
