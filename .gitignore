@@ -145,6 +145,7 @@ AGENTS.md
 # Rider local project settings
 /.idea/
 /.agents
+/.kimi/
 /.memory/
 
 # Local M Studio hierarchy editor plugin
