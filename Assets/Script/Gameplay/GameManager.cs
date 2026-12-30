@@ -104,12 +104,19 @@ public class GameManager : MonoBehaviour
         lastMaxScale = maxScale;
         lastPadding = padding;
 
-        float scale = Mathf.Min(maxScale, Mathf.Min(
+        // Prefab 根节点记录美术场景中的相机相对位置和比例。窗口变窄时先平移，放不下才缩小。
+        Transform layout = levels[index].transform;
+        float scale = Mathf.Min(Mathf.Min(maxScale, layout.localScale.x), Mathf.Min(
             (area.width - 2f * padding) / mapSize.x,
             (area.height - 2f * padding) / mapSize.y));
         root.localScale = new Vector3(scale, scale, root.localScale.z);
-        Vector2 center = area.center - mapCenter * scale;
-        root.position = new Vector3(center.x, center.y, root.position.z);
+        Vector2 center = (Vector2)boardCamera.transform.position + (Vector2)layout.localPosition + mapCenter * scale;
+        Vector2 margin = mapSize * (scale * 0.5f) + Vector2.one * padding;
+        center.x = Mathf.Clamp(center.x, area.xMin + margin.x, area.xMax - margin.x);
+        center.y = Mathf.Clamp(center.y, area.yMin + margin.y, area.yMax - margin.y);
+        Vector2 position = center - mapCenter * scale;
+        root.position = new Vector3(position.x, position.y, root.position.z);
+        if (ui != null) ui.AlignInkPanel(boardCamera.WorldToViewportPoint(center).x);
     }
 
     private void Update()
@@ -132,6 +139,13 @@ public class GameManager : MonoBehaviour
         if (!Current.Move(direction)) return;
         if (Current.Won)
         {
+            // 教程通关直接进入第一关，Load 会刷新新关卡的界面。
+            if (index == 0 && !Finished)
+            {
+                NextLevel();
+                return;
+            }
+
             string message = Finished ? "后续关卡制作中" : "按空格进入下一关";
             Debug.Log($"{levels[index].name} 通关！{message}", Current);
         }

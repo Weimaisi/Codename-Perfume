@@ -12,12 +12,23 @@ public class GameUIManager : MonoBehaviour
     [Header("节点环设置")]
     [SerializeField] private NodeRingPanel nodeRingPanel;
 
+    [Header("结算面板")]
+    [SerializeField] private CompletePanel completePanel;
+
     private RectTransform[] inkRows;
     private Vector2[] rowPositions;
     private readonly Vector2[] moveStarts = new Vector2[3];
     private readonly int[] slots = { -1, -1, -1 };
     private float moveElapsed;
     private bool moving;
+
+    internal void AlignInkPanel(float centerX)
+    {
+        if (redBar == null || !(redBar.transform.parent is RectTransform panel)) return;
+        // HUD 铺满屏幕，横向锚点跟随棋盘，纵向留白由场景控制。
+        panel.anchorMin = new Vector2(centerX, panel.anchorMin.y);
+        panel.anchorMax = new Vector2(centerX, panel.anchorMax.y);
+    }
 
     public void Refresh(int levelNumber, Level level, bool finished)
     {
@@ -26,8 +37,9 @@ public class GameUIManager : MonoBehaviour
         RefreshInk(level.Actor.Current);
         if (nodeRingPanel != null) nodeRingPanel.Refresh(level);
 
-        // TODO：读取 level.CanUndo 和 level.Won 更新按钮。
-        // finished 表示第三关已完成；撤回或重置后应关闭结算界面。
+        // 第一项是教程；finished 仅表示末关通关。
+        if (completePanel != null)
+            completePanel.gameObject.SetActive(levelNumber > 1 && level.Won);
     }
 
     private void RefreshInk(Player.State state)

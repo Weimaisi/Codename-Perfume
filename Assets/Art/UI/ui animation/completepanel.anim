@@ -56,7 +56,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    path: "\u5706\u76D8/\u5E95\u5706\u76D8"
+    path: Disc/BaseDisc
   - curve:
       serializedVersion: 2
       m_Curve:
@@ -99,7 +99,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    path: "\u7C89\u73AF"
+    path: PinkRing
   - curve:
       serializedVersion: 2
       m_Curve:
@@ -133,7 +133,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    path: "\u5706\u76D8/\u5E95\u5708\u4E0A"
+    path: Disc/UpperRing
   - curve:
       serializedVersion: 2
       m_Curve:
@@ -167,7 +167,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    path: "\u5706\u76D8/\u5E95\u5708\u4E0B"
+    path: Disc/LowerRing
   - curve:
       serializedVersion: 2
       m_Curve:
@@ -201,7 +201,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    path: "\u5706\u76D8/\u4E2D\u5FC3\u73AF\u7EBF"
+    path: Disc/CenterRing
   m_PositionCurves: []
   m_ScaleCurves:
   - curve:
@@ -255,7 +255,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    path: "\u83B7\u5F97"
+    path: RewardGroup/RewardLabel
   - curve:
       serializedVersion: 2
       m_Curve:
@@ -289,7 +289,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    path: "\u6B4C\u58F0\u788E\u7247"
+    path: SongFragment
   - curve:
       serializedVersion: 2
       m_Curve:
@@ -323,7 +323,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    path: "\u653E\u5C04\u5708"
+    path: RadialRing
   - curve:
       serializedVersion: 2
       m_Curve:
@@ -357,7 +357,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    path: "\u83B7\u5F97\u7269\u56FE\u6807"
+    path: RewardGroup/RewardIcon
   - curve:
       serializedVersion: 2
       m_Curve:
@@ -391,7 +391,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    path: "\u661F1"
+    path: StarGroup/Star_01
   - curve:
       serializedVersion: 2
       m_Curve:
@@ -425,7 +425,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    path: "\u661F2"
+    path: StarGroup/Star_02
   - curve:
       serializedVersion: 2
       m_Curve:
@@ -459,7 +459,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    path: "\u661F3"
+    path: StarGroup/Star_03
   - curve:
       serializedVersion: 2
       m_Curve:
@@ -493,7 +493,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    path: "\u661F\u7EA7\u94F6\u6846/\u7AE0\u8282\u57081/\u586B\u51451"
+    path: ChapterFrame/ChapterNode_01/Fill
   m_FloatCurves:
   - serializedVersion: 2
     curve:
@@ -539,7 +539,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_AnchoredPosition.x
-    path: "\u5706\u76D8"
+    path: Disc
     classID: 224
     script: {fileID: 0}
     flags: 0
@@ -596,7 +596,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_AnchoredPosition.x
-    path: "\u7C89\u73AF"
+    path: PinkRing
     classID: 224
     script: {fileID: 0}
     flags: 0
@@ -644,7 +644,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_AnchoredPosition.x
-    path: "\u83B7\u5F97\u6761"
+    path: RewardBar
     classID: 224
     script: {fileID: 0}
     flags: 0
@@ -692,7 +692,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_AnchoredPosition.x
-    path: "\u6B4C\u58F0\u788E\u7247"
+    path: SongFragment
     classID: 224
     script: {fileID: 0}
     flags: 0
@@ -731,7 +731,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_AnchoredPosition.x
-    path: "\u5DE6\u534A\u6D77\u87BA"
+    path: LeftShell
     classID: 224
     script: {fileID: 0}
     flags: 0
@@ -779,7 +779,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_AnchoredPosition.x
-    path: "\u83B7\u5F97\u5708"
+    path: RewardRing
     classID: 224
     script: {fileID: 0}
     flags: 0
@@ -827,7 +827,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_AnchoredPosition.x
-    path: "\u661F\u7EA7\u94F6\u6846"
+    path: ChapterFrame
     classID: 224
     script: {fileID: 0}
     flags: 0
@@ -848,7 +848,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_AnchoredPosition.x
-    path: "\u653E\u5C04\u5708"
+    path: RadialRing
     classID: 224
     script: {fileID: 0}
     flags: 0
@@ -896,7 +896,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_AnchoredPosition.x
-    path: "\u661F1"
+    path: StarGroup/Star_01
     classID: 224
     script: {fileID: 0}
     flags: 0
@@ -944,7 +944,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_AnchoredPosition.x
-    path: "\u661F2"
+    path: StarGroup/Star_02
     classID: 224
     script: {fileID: 0}
     flags: 0
@@ -992,7 +992,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_AnchoredPosition.x
-    path: "\u661F3"
+    path: StarGroup/Star_03
     classID: 224
     script: {fileID: 0}
     flags: 0
@@ -1040,7 +1040,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_AnchoredPosition.x
-    path: "\u4E0B\u4E00\u5173"
+    path: ButtonGroup/NextButton
     classID: 224
     script: {fileID: 0}
     flags: 0
@@ -1088,7 +1088,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_AnchoredPosition.x
-    path: "\u9000\u51FA"
+    path: ButtonGroup/ExitButton
     classID: 224
     script: {fileID: 0}
     flags: 0
@@ -1118,7 +1118,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_AnchoredPosition.x
-    path: "\u661F\u7EA7\u94F6\u6846/\u7AE0\u8282\u57082"
+    path: ChapterFrame/ChapterNode_02
     classID: 224
     script: {fileID: 0}
     flags: 0
@@ -1157,7 +1157,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_AnchoredPosition.y
-    path: "\u661F\u7EA7\u94F6\u6846/\u7AE0\u8282\u57082"
+    path: ChapterFrame/ChapterNode_02
     classID: 224
     script: {fileID: 0}
     flags: 0
@@ -1187,7 +1187,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_AnchoredPosition.x
-    path: "\u661F\u7EA7\u94F6\u6846/\u7AE0\u8282\u57083"
+    path: ChapterFrame/ChapterNode_03
     classID: 224
     script: {fileID: 0}
     flags: 0
@@ -1226,7 +1226,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_AnchoredPosition.y
-    path: "\u661F\u7EA7\u94F6\u6846/\u7AE0\u8282\u57083"
+    path: ChapterFrame/ChapterNode_03
     classID: 224
     script: {fileID: 0}
     flags: 0
@@ -1256,7 +1256,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_AnchoredPosition.x
-    path: "\u661F\u7EA7\u94F6\u6846/\u7AE0\u8282\u57084"
+    path: ChapterFrame/ChapterNode_04
     classID: 224
     script: {fileID: 0}
     flags: 0
@@ -1295,7 +1295,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_AnchoredPosition.y
-    path: "\u661F\u7EA7\u94F6\u6846/\u7AE0\u8282\u57084"
+    path: ChapterFrame/ChapterNode_04
     classID: 224
     script: {fileID: 0}
     flags: 0
@@ -1325,7 +1325,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_AnchoredPosition.x
-    path: "\u661F\u7EA7\u94F6\u6846/\u7AE0\u8282\u57085"
+    path: ChapterFrame/ChapterNode_05
     classID: 224
     script: {fileID: 0}
     flags: 0
@@ -1364,7 +1364,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_AnchoredPosition.y
-    path: "\u661F\u7EA7\u94F6\u6846/\u7AE0\u8282\u57085"
+    path: ChapterFrame/ChapterNode_05
     classID: 224
     script: {fileID: 0}
     flags: 0
@@ -1403,7 +1403,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_AnchoredPosition.y
-    path: "\u661F\u7EA7\u94F6\u6846/\u7AE0\u8282\u57081"
+    path: ChapterFrame/ChapterNode_01
     classID: 224
     script: {fileID: 0}
     flags: 0
@@ -1442,7 +1442,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_AnchoredPosition.x
-    path: "\u661F\u7EA7\u94F6\u6846/\u7AE0\u8282\u57081"
+    path: ChapterFrame/ChapterNode_01
     classID: 224
     script: {fileID: 0}
     flags: 0
@@ -1481,7 +1481,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_AnchoredPosition.y
-    path: "\u661F1"
+    path: StarGroup/Star_01
     classID: 224
     script: {fileID: 0}
     flags: 0
@@ -1520,7 +1520,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_AnchoredPosition.y
-    path: "\u661F2"
+    path: StarGroup/Star_02
     classID: 224
     script: {fileID: 0}
     flags: 0
@@ -1559,7 +1559,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_AnchoredPosition.y
-    path: "\u661F3"
+    path: StarGroup/Star_03
     classID: 224
     script: {fileID: 0}
     flags: 0
@@ -1598,7 +1598,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_AnchoredPosition.x
-    path: "\u5706\u76D8/\u5E95\u5708\u4E0A"
+    path: Disc/UpperRing
     classID: 224
     script: {fileID: 0}
     flags: 0
@@ -1637,7 +1637,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_AnchoredPosition.y
-    path: "\u5706\u76D8/\u5E95\u5708\u4E0A"
+    path: Disc/UpperRing
     classID: 224
     script: {fileID: 0}
     flags: 0
@@ -1676,7 +1676,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_AnchoredPosition.x
-    path: "\u5706\u76D8/\u5E95\u5708\u4E0B"
+    path: Disc/LowerRing
     classID: 224
     script: {fileID: 0}
     flags: 0
@@ -1715,7 +1715,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_AnchoredPosition.y
-    path: "\u5706\u76D8/\u5E95\u5708\u4E0B"
+    path: Disc/LowerRing
     classID: 224
     script: {fileID: 0}
     flags: 0
@@ -1745,7 +1745,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_AnchoredPosition.y
-    path: "\u7C89\u73AF"
+    path: PinkRing
     classID: 224
     script: {fileID: 0}
     flags: 0
@@ -1766,7 +1766,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_Color.a
-    path: "\u5706\u76D8"
+    path: Disc
     classID: 114
     script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
     flags: 0
@@ -1796,7 +1796,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_Color.a
-    path: "\u661F\u7EA7\u94F6\u6846/\u7AE0\u8282\u57081"
+    path: ChapterFrame/ChapterNode_01
     classID: 114
     script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
     flags: 0
@@ -1826,7 +1826,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_Color.a
-    path: "\u661F\u7EA7\u94F6\u6846/\u7AE0\u8282\u57082"
+    path: ChapterFrame/ChapterNode_02
     classID: 114
     script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
     flags: 0
@@ -1856,7 +1856,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_Color.a
-    path: "\u661F\u7EA7\u94F6\u6846/\u7AE0\u8282\u57083"
+    path: ChapterFrame/ChapterNode_03
     classID: 114
     script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
     flags: 0
@@ -1886,7 +1886,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_Color.a
-    path: "\u661F\u7EA7\u94F6\u6846/\u7AE0\u8282\u57084"
+    path: ChapterFrame/ChapterNode_04
     classID: 114
     script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
     flags: 0
@@ -1916,7 +1916,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_Color.a
-    path: "\u661F\u7EA7\u94F6\u6846/\u7AE0\u8282\u57085"
+    path: ChapterFrame/ChapterNode_05
     classID: 114
     script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
     flags: 0
@@ -1946,7 +1946,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_Color.a
-    path: "\u5706\u76D8/\u4E2D\u5FC3\u73AF\u7EBF"
+    path: Disc/CenterRing
     classID: 114
     script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
     flags: 0
@@ -1976,7 +1976,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_Color.a
-    path: "\u7C89\u73AF"
+    path: PinkRing
     classID: 114
     script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
     flags: 0
@@ -2006,7 +2006,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_Color.a
-    path: "\u661F\u7EA7\u94F6\u6846"
+    path: ChapterFrame
     classID: 114
     script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
     flags: 0
@@ -2036,7 +2036,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_Color.a
-    path: "\u5706\u76D8/\u5E95\u7BAD\u5934"
+    path: Disc/BottomArrow
     classID: 114
     script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
     flags: 0
@@ -2066,7 +2066,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_Color.a
-    path: "\u5706\u76D8/\u5E95\u5708\u4E0B"
+    path: Disc/LowerRing
     classID: 114
     script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
     flags: 0
@@ -2096,7 +2096,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_Color.a
-    path: "\u5706\u76D8/\u5E95\u5708\u4E0A"
+    path: Disc/UpperRing
     classID: 114
     script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
     flags: 0
@@ -2126,7 +2126,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_Color.a
-    path: "\u5706\u76D8/\u5E95\u5706\u76D8"
+    path: Disc/BaseDisc
     classID: 114
     script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
     flags: 0
@@ -2156,7 +2156,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_Color.a
-    path: "\u5DE6\u534A\u6D77\u87BA"
+    path: LeftShell
     classID: 114
     script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
     flags: 0
@@ -2186,7 +2186,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_Color.r
-    path: "\u6B4C\u58F0\u788E\u7247"
+    path: SongFragment
     classID: 114
     script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
     flags: 0
@@ -2216,7 +2216,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_Color.g
-    path: "\u6B4C\u58F0\u788E\u7247"
+    path: SongFragment
     classID: 114
     script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
     flags: 0
@@ -2246,7 +2246,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_Color.b
-    path: "\u6B4C\u58F0\u788E\u7247"
+    path: SongFragment
     classID: 114
     script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
     flags: 0
@@ -2276,7 +2276,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_Color.a
-    path: "\u6B4C\u58F0\u788E\u7247"
+    path: SongFragment
     classID: 114
     script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
     flags: 0
@@ -2306,7 +2306,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_Color.a
-    path: "\u9000\u51FA"
+    path: ButtonGroup/ExitButton
     classID: 114
     script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
     flags: 0
@@ -2336,7 +2336,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_Color.a
-    path: "\u4E0B\u4E00\u5173"
+    path: ButtonGroup/NextButton
     classID: 114
     script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
     flags: 0
@@ -2366,7 +2366,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_Color.a
-    path: "\u83B7\u5F97\u5708"
+    path: RewardRing
     classID: 114
     script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
     flags: 0
@@ -2396,7 +2396,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_Color.a
-    path: "\u83B7\u5F97\u6761"
+    path: RewardBar
     classID: 114
     script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
     flags: 0
@@ -2409,7 +2409,7 @@ AnimationClip:
   m_ClipBindingConstant:
     genericBindings:
     - serializedVersion: 2
-      path: 71070510
+      path: 3727101268
       attribute: 4
       script: {fileID: 0}
       typeID: 4
@@ -2418,7 +2418,7 @@ AnimationClip:
       isIntCurve: 0
       isSerializeReferenceCurve: 0
     - serializedVersion: 2
-      path: 252831173
+      path: 4238117051
       attribute: 4
       script: {fileID: 0}
       typeID: 4
@@ -2427,7 +2427,7 @@ AnimationClip:
       isIntCurve: 0
       isSerializeReferenceCurve: 0
     - serializedVersion: 2
-      path: 2880814189
+      path: 2298529643
       attribute: 4
       script: {fileID: 0}
       typeID: 4
@@ -2436,7 +2436,7 @@ AnimationClip:
       isIntCurve: 0
       isSerializeReferenceCurve: 0
     - serializedVersion: 2
-      path: 3702689019
+      path: 3915329096
       attribute: 4
       script: {fileID: 0}
       typeID: 4
@@ -2445,7 +2445,7 @@ AnimationClip:
       isIntCurve: 0
       isSerializeReferenceCurve: 0
     - serializedVersion: 2
-      path: 1466331102
+      path: 2482450136
       attribute: 4
       script: {fileID: 0}
       typeID: 4
@@ -2454,7 +2454,7 @@ AnimationClip:
       isIntCurve: 0
       isSerializeReferenceCurve: 0
     - serializedVersion: 2
-      path: 2124601094
+      path: 2331438219
       attribute: 3
       script: {fileID: 0}
       typeID: 4
@@ -2463,7 +2463,7 @@ AnimationClip:
       isIntCurve: 0
       isSerializeReferenceCurve: 0
     - serializedVersion: 2
-      path: 1470873772
+      path: 1405705232
       attribute: 3
       script: {fileID: 0}
       typeID: 4
@@ -2472,7 +2472,7 @@ AnimationClip:
       isIntCurve: 0
       isSerializeReferenceCurve: 0
     - serializedVersion: 2
-      path: 3513654591
+      path: 3460091764
       attribute: 3
       script: {fileID: 0}
       typeID: 4
@@ -2481,7 +2481,7 @@ AnimationClip:
       isIntCurve: 0
       isSerializeReferenceCurve: 0
     - serializedVersion: 2
-      path: 3582065496
+      path: 2322175176
       attribute: 3
       script: {fileID: 0}
       typeID: 4
@@ -2490,7 +2490,7 @@ AnimationClip:
       isIntCurve: 0
       isSerializeReferenceCurve: 0
     - serializedVersion: 2
-      path: 2253897311
+      path: 777355787
       attribute: 3
       script: {fileID: 0}
       typeID: 4
@@ -2499,7 +2499,7 @@ AnimationClip:
       isIntCurve: 0
       isSerializeReferenceCurve: 0
     - serializedVersion: 2
-      path: 526315493
+      path: 3076314033
       attribute: 3
       script: {fileID: 0}
       typeID: 4
@@ -2508,7 +2508,7 @@ AnimationClip:
       isIntCurve: 0
       isSerializeReferenceCurve: 0
     - serializedVersion: 2
-      path: 1750720371
+      path: 3227247399
       attribute: 3
       script: {fileID: 0}
       typeID: 4
@@ -2517,7 +2517,7 @@ AnimationClip:
       isIntCurve: 0
       isSerializeReferenceCurve: 0
     - serializedVersion: 2
-      path: 1898746986
+      path: 4078426440
       attribute: 3
       script: {fileID: 0}
       typeID: 4
@@ -2526,7 +2526,7 @@ AnimationClip:
       isIntCurve: 0
       isSerializeReferenceCurve: 0
     - serializedVersion: 2
-      path: 3947071206
+      path: 2728262158
       attribute: 1460864421
       script: {fileID: 0}
       typeID: 224
@@ -2535,7 +2535,7 @@ AnimationClip:
       isIntCurve: 0
       isSerializeReferenceCurve: 0
     - serializedVersion: 2
-      path: 252831173
+      path: 4238117051
       attribute: 1460864421
       script: {fileID: 0}
       typeID: 224
@@ -2544,7 +2544,7 @@ AnimationClip:
       isIntCurve: 0
       isSerializeReferenceCurve: 0
     - serializedVersion: 2
-      path: 3309109241
+      path: 1315185016
       attribute: 1460864421
       script: {fileID: 0}
       typeID: 224
@@ -2553,7 +2553,7 @@ AnimationClip:
       isIntCurve: 0
       isSerializeReferenceCurve: 0
     - serializedVersion: 2
-      path: 1470873772
+      path: 1405705232
       attribute: 1460864421
       script: {fileID: 0}
       typeID: 224
@@ -2562,7 +2562,7 @@ AnimationClip:
       isIntCurve: 0
       isSerializeReferenceCurve: 0
     - serializedVersion: 2
-      path: 385103828
+      path: 2080380558
       attribute: 1460864421
       script: {fileID: 0}
       typeID: 224
@@ -2571,7 +2571,7 @@ AnimationClip:
       isIntCurve: 0
       isSerializeReferenceCurve: 0
     - serializedVersion: 2
-      path: 2631133325
+      path: 3879329059
       attribute: 1460864421
       script: {fileID: 0}
       typeID: 224
@@ -2580,7 +2580,7 @@ AnimationClip:
       isIntCurve: 0
       isSerializeReferenceCurve: 0
     - serializedVersion: 2
-      path: 2503502300
+      path: 501009599
       attribute: 1460864421
       script: {fileID: 0}
       typeID: 224
@@ -2589,7 +2589,7 @@ AnimationClip:
       isIntCurve: 0
       isSerializeReferenceCurve: 0
     - serializedVersion: 2
-      path: 2253897311
+      path: 777355787
       attribute: 1460864421
       script: {fileID: 0}
       typeID: 224
@@ -2598,7 +2598,7 @@ AnimationClip:
       isIntCurve: 0
       isSerializeReferenceCurve: 0
     - serializedVersion: 2
-      path: 526315493
+      path: 3076314033
       attribute: 1460864421
       script: {fileID: 0}
       typeID: 224
@@ -2607,7 +2607,7 @@ AnimationClip:
       isIntCurve: 0
       isSerializeReferenceCurve: 0
     - serializedVersion: 2
-      path: 1750720371
+      path: 3227247399
       attribute: 1460864421
       script: {fileID: 0}
       typeID: 224
@@ -2616,7 +2616,7 @@ AnimationClip:
       isIntCurve: 0
       isSerializeReferenceCurve: 0
     - serializedVersion: 2
-      path: 4116678490
+      path: 2528745216
       attribute: 1460864421
       script: {fileID: 0}
       typeID: 224
@@ -2625,7 +2625,7 @@ AnimationClip:
       isIntCurve: 0
       isSerializeReferenceCurve: 0
     - serializedVersion: 2
-      path: 745122581
+      path: 2210920548
       attribute: 1460864421
       script: {fileID: 0}
       typeID: 224
@@ -2634,7 +2634,7 @@ AnimationClip:
       isIntCurve: 0
       isSerializeReferenceCurve: 0
     - serializedVersion: 2
-      path: 3610781104
+      path: 1251415842
       attribute: 1460864421
       script: {fileID: 0}
       typeID: 224
@@ -2643,7 +2643,7 @@ AnimationClip:
       isIntCurve: 0
       isSerializeReferenceCurve: 0
     - serializedVersion: 2
-      path: 3610781104
+      path: 1251415842
       attribute: 538195251
       script: {fileID: 0}
       typeID: 224
@@ -2652,7 +2652,7 @@ AnimationClip:
       isIntCurve: 0
       isSerializeReferenceCurve: 0
     - serializedVersion: 2
-      path: 2688488742
+      path: 1032857524
       attribute: 1460864421
       script: {fileID: 0}
       typeID: 224
@@ -2661,7 +2661,7 @@ AnimationClip:
       isIntCurve: 0
       isSerializeReferenceCurve: 0
     - serializedVersion: 2
-      path: 2688488742
+      path: 1032857524
       attribute: 538195251
       script: {fileID: 0}
       typeID: 224
@@ -2670,7 +2670,7 @@ AnimationClip:
       isIntCurve: 0
       isSerializeReferenceCurve: 0
     - serializedVersion: 2
-      path: 1046184069
+      path: 2750722583
       attribute: 1460864421
       script: {fileID: 0}
       typeID: 224
@@ -2679,7 +2679,7 @@ AnimationClip:
       isIntCurve: 0
       isSerializeReferenceCurve: 0
     - serializedVersion: 2
-      path: 1046184069
+      path: 2750722583
       attribute: 538195251
       script: {fileID: 0}
       typeID: 224
@@ -2688,7 +2688,7 @@ AnimationClip:
       isIntCurve: 0
       isSerializeReferenceCurve: 0
     - serializedVersion: 2
-      path: 1230811155
+      path: 3572728449
       attribute: 1460864421
       script: {fileID: 0}
       typeID: 224
@@ -2697,7 +2697,7 @@ AnimationClip:
       isIntCurve: 0
       isSerializeReferenceCurve: 0
     - serializedVersion: 2
-      path: 1230811155
+      path: 3572728449
       attribute: 538195251
       script: {fileID: 0}
       typeID: 224
@@ -2706,7 +2706,7 @@ AnimationClip:
       isIntCurve: 0
       isSerializeReferenceCurve: 0
     - serializedVersion: 2
-      path: 1311863818
+      path: 3550365336
       attribute: 538195251
       script: {fileID: 0}
       typeID: 224
@@ -2715,7 +2715,7 @@ AnimationClip:
       isIntCurve: 0
       isSerializeReferenceCurve: 0
     - serializedVersion: 2
-      path: 1311863818
+      path: 3550365336
       attribute: 1460864421
       script: {fileID: 0}
       typeID: 224
@@ -2724,7 +2724,7 @@ AnimationClip:
       isIntCurve: 0
       isSerializeReferenceCurve: 0
     - serializedVersion: 2
-      path: 2253897311
+      path: 777355787
       attribute: 538195251
       script: {fileID: 0}
       typeID: 224
@@ -2733,7 +2733,7 @@ AnimationClip:
       isIntCurve: 0
       isSerializeReferenceCurve: 0
     - serializedVersion: 2
-      path: 526315493
+      path: 3076314033
       attribute: 538195251
       script: {fileID: 0}
       typeID: 224
@@ -2742,7 +2742,7 @@ AnimationClip:
       isIntCurve: 0
       isSerializeReferenceCurve: 0
     - serializedVersion: 2
-      path: 1750720371
+      path: 3227247399
       attribute: 538195251
       script: {fileID: 0}
       typeID: 224
@@ -2751,7 +2751,7 @@ AnimationClip:
       isIntCurve: 0
       isSerializeReferenceCurve: 0
     - serializedVersion: 2
-      path: 2880814189
+      path: 2298529643
       attribute: 1460864421
       script: {fileID: 0}
       typeID: 224
@@ -2760,7 +2760,7 @@ AnimationClip:
       isIntCurve: 0
       isSerializeReferenceCurve: 0
     - serializedVersion: 2
-      path: 2880814189
+      path: 2298529643
       attribute: 538195251
       script: {fileID: 0}
       typeID: 224
@@ -2769,7 +2769,7 @@ AnimationClip:
       isIntCurve: 0
       isSerializeReferenceCurve: 0
     - serializedVersion: 2
-      path: 3702689019
+      path: 3915329096
       attribute: 1460864421
       script: {fileID: 0}
       typeID: 224
@@ -2778,7 +2778,7 @@ AnimationClip:
       isIntCurve: 0
       isSerializeReferenceCurve: 0
     - serializedVersion: 2
-      path: 3702689019
+      path: 3915329096
       attribute: 538195251
       script: {fileID: 0}
       typeID: 224
@@ -2787,7 +2787,7 @@ AnimationClip:
       isIntCurve: 0
       isSerializeReferenceCurve: 0
     - serializedVersion: 2
-      path: 252831173
+      path: 4238117051
       attribute: 538195251
       script: {fileID: 0}
       typeID: 224
@@ -2796,7 +2796,7 @@ AnimationClip:
       isIntCurve: 0
       isSerializeReferenceCurve: 0
     - serializedVersion: 2
-      path: 1311863818
+      path: 3550365336
       attribute: 304273561
       script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
       typeID: 114
@@ -2805,7 +2805,7 @@ AnimationClip:
       isIntCurve: 0
       isSerializeReferenceCurve: 0
     - serializedVersion: 2
-      path: 3610781104
+      path: 1251415842
       attribute: 304273561
       script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
       typeID: 114
@@ -2814,7 +2814,7 @@ AnimationClip:
       isIntCurve: 0
       isSerializeReferenceCurve: 0
     - serializedVersion: 2
-      path: 2688488742
+      path: 1032857524
       attribute: 304273561
       script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
       typeID: 114
@@ -2823,7 +2823,7 @@ AnimationClip:
       isIntCurve: 0
       isSerializeReferenceCurve: 0
     - serializedVersion: 2
-      path: 1046184069
+      path: 2750722583
       attribute: 304273561
       script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
       typeID: 114
@@ -2832,7 +2832,7 @@ AnimationClip:
       isIntCurve: 0
       isSerializeReferenceCurve: 0
     - serializedVersion: 2
-      path: 1230811155
+      path: 3572728449
       attribute: 304273561
       script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
       typeID: 114
@@ -2841,7 +2841,7 @@ AnimationClip:
       isIntCurve: 0
       isSerializeReferenceCurve: 0
     - serializedVersion: 2
-      path: 1466331102
+      path: 2482450136
       attribute: 304273561
       script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
       typeID: 114
@@ -2850,7 +2850,7 @@ AnimationClip:
       isIntCurve: 0
       isSerializeReferenceCurve: 0
     - serializedVersion: 2
-      path: 252831173
+      path: 4238117051
       attribute: 304273561
       script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
       typeID: 114
@@ -2859,7 +2859,7 @@ AnimationClip:
       isIntCurve: 0
       isSerializeReferenceCurve: 0
     - serializedVersion: 2
-      path: 2503502300
+      path: 501009599
       attribute: 304273561
       script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
       typeID: 114
@@ -2868,7 +2868,7 @@ AnimationClip:
       isIntCurve: 0
       isSerializeReferenceCurve: 0
     - serializedVersion: 2
-      path: 2359591757
+      path: 1358373868
       attribute: 304273561
       script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
       typeID: 114
@@ -2877,7 +2877,7 @@ AnimationClip:
       isIntCurve: 0
       isSerializeReferenceCurve: 0
     - serializedVersion: 2
-      path: 3702689019
+      path: 3915329096
       attribute: 304273561
       script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
       typeID: 114
@@ -2886,7 +2886,7 @@ AnimationClip:
       isIntCurve: 0
       isSerializeReferenceCurve: 0
     - serializedVersion: 2
-      path: 2880814189
+      path: 2298529643
       attribute: 304273561
       script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
       typeID: 114
@@ -2895,7 +2895,7 @@ AnimationClip:
       isIntCurve: 0
       isSerializeReferenceCurve: 0
     - serializedVersion: 2
-      path: 71070510
+      path: 3727101268
       attribute: 304273561
       script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
       typeID: 114
@@ -2904,7 +2904,7 @@ AnimationClip:
       isIntCurve: 0
       isSerializeReferenceCurve: 0
     - serializedVersion: 2
-      path: 385103828
+      path: 2080380558
       attribute: 304273561
       script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
       typeID: 114
@@ -2913,7 +2913,7 @@ AnimationClip:
       isIntCurve: 0
       isSerializeReferenceCurve: 0
     - serializedVersion: 2
-      path: 1470873772
+      path: 1405705232
       attribute: 304273561
       script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
       typeID: 114
@@ -2922,7 +2922,7 @@ AnimationClip:
       isIntCurve: 0
       isSerializeReferenceCurve: 0
     - serializedVersion: 2
-      path: 745122581
+      path: 2210920548
       attribute: 304273561
       script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
       typeID: 114
@@ -2931,7 +2931,7 @@ AnimationClip:
       isIntCurve: 0
       isSerializeReferenceCurve: 0
     - serializedVersion: 2
-      path: 4116678490
+      path: 2528745216
       attribute: 304273561
       script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
       typeID: 114
@@ -2940,7 +2940,7 @@ AnimationClip:
       isIntCurve: 0
       isSerializeReferenceCurve: 0
     - serializedVersion: 2
-      path: 2631133325
+      path: 3879329059
       attribute: 304273561
       script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
       typeID: 114
@@ -2949,7 +2949,7 @@ AnimationClip:
       isIntCurve: 0
       isSerializeReferenceCurve: 0
     - serializedVersion: 2
-      path: 3309109241
+      path: 1315185016
       attribute: 304273561
       script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
       typeID: 114
@@ -2958,7 +2958,7 @@ AnimationClip:
       isIntCurve: 0
       isSerializeReferenceCurve: 0
     - serializedVersion: 2
-      path: 3513654591
+      path: 3460091764
       attribute: 1460864421
       script: {fileID: 0}
       typeID: 224
@@ -2967,7 +2967,7 @@ AnimationClip:
       isIntCurve: 0
       isSerializeReferenceCurve: 0
     - serializedVersion: 2
-      path: 3947071206
+      path: 2728262158
       attribute: 304273561
       script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
       typeID: 114
@@ -2976,7 +2976,7 @@ AnimationClip:
       isIntCurve: 0
       isSerializeReferenceCurve: 0
     - serializedVersion: 2
-      path: 1470873772
+      path: 1405705232
       attribute: 2526845255
       script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
       typeID: 114
@@ -2985,7 +2985,7 @@ AnimationClip:
       isIntCurve: 0
       isSerializeReferenceCurve: 0
     - serializedVersion: 2
-      path: 1470873772
+      path: 1405705232
       attribute: 4215373228
       script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
       typeID: 114
@@ -2994,7 +2994,7 @@ AnimationClip:
       isIntCurve: 0
       isSerializeReferenceCurve: 0
     - serializedVersion: 2
-      path: 1470873772
+      path: 1405705232
       attribute: 2334886179
       script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
       typeID: 114
@@ -3013,7 +3013,7 @@ AnimationClip:
     m_Level: 0
     m_CycleOffset: 0
     m_HasAdditiveReferencePose: 0
-    m_LoopTime: 1
+    m_LoopTime: 0
     m_LoopBlend: 0
     m_LoopBlendOrientation: 0
     m_LoopBlendPositionY: 0
@@ -3068,7 +3068,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_AnchoredPosition.x
-    path: "\u5706\u76D8"
+    path: Disc
     classID: 224
     script: {fileID: 0}
     flags: 0
@@ -3125,7 +3125,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_AnchoredPosition.x
-    path: "\u7C89\u73AF"
+    path: PinkRing
     classID: 224
     script: {fileID: 0}
     flags: 0
@@ -3173,7 +3173,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_AnchoredPosition.x
-    path: "\u83B7\u5F97\u6761"
+    path: RewardBar
     classID: 224
     script: {fileID: 0}
     flags: 0
@@ -3221,7 +3221,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_AnchoredPosition.x
-    path: "\u6B4C\u58F0\u788E\u7247"
+    path: SongFragment
     classID: 224
     script: {fileID: 0}
     flags: 0
@@ -3260,7 +3260,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_AnchoredPosition.x
-    path: "\u5DE6\u534A\u6D77\u87BA"
+    path: LeftShell
     classID: 224
     script: {fileID: 0}
     flags: 0
@@ -3308,7 +3308,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_AnchoredPosition.x
-    path: "\u83B7\u5F97\u5708"
+    path: RewardRing
     classID: 224
     script: {fileID: 0}
     flags: 0
@@ -3356,7 +3356,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_AnchoredPosition.x
-    path: "\u661F\u7EA7\u94F6\u6846"
+    path: ChapterFrame
     classID: 224
     script: {fileID: 0}
     flags: 0
@@ -3377,7 +3377,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_AnchoredPosition.x
-    path: "\u653E\u5C04\u5708"
+    path: RadialRing
     classID: 224
     script: {fileID: 0}
     flags: 0
@@ -3425,7 +3425,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_AnchoredPosition.x
-    path: "\u661F1"
+    path: StarGroup/Star_01
     classID: 224
     script: {fileID: 0}
     flags: 0
@@ -3473,7 +3473,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_AnchoredPosition.x
-    path: "\u661F2"
+    path: StarGroup/Star_02
     classID: 224
     script: {fileID: 0}
     flags: 0
@@ -3521,7 +3521,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_AnchoredPosition.x
-    path: "\u661F3"
+    path: StarGroup/Star_03
     classID: 224
     script: {fileID: 0}
     flags: 0
@@ -3569,7 +3569,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_AnchoredPosition.x
-    path: "\u4E0B\u4E00\u5173"
+    path: ButtonGroup/NextButton
     classID: 224
     script: {fileID: 0}
     flags: 0
@@ -3617,7 +3617,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_AnchoredPosition.x
-    path: "\u9000\u51FA"
+    path: ButtonGroup/ExitButton
     classID: 224
     script: {fileID: 0}
     flags: 0
@@ -3647,7 +3647,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_AnchoredPosition.x
-    path: "\u661F\u7EA7\u94F6\u6846/\u7AE0\u8282\u57082"
+    path: ChapterFrame/ChapterNode_02
     classID: 224
     script: {fileID: 0}
     flags: 0
@@ -3686,7 +3686,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_AnchoredPosition.y
-    path: "\u661F\u7EA7\u94F6\u6846/\u7AE0\u8282\u57082"
+    path: ChapterFrame/ChapterNode_02
     classID: 224
     script: {fileID: 0}
     flags: 0
@@ -3716,7 +3716,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_AnchoredPosition.x
-    path: "\u661F\u7EA7\u94F6\u6846/\u7AE0\u8282\u57083"
+    path: ChapterFrame/ChapterNode_03
     classID: 224
     script: {fileID: 0}
     flags: 0
@@ -3755,7 +3755,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_AnchoredPosition.y
-    path: "\u661F\u7EA7\u94F6\u6846/\u7AE0\u8282\u57083"
+    path: ChapterFrame/ChapterNode_03
     classID: 224
     script: {fileID: 0}
     flags: 0
@@ -3785,7 +3785,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_AnchoredPosition.x
-    path: "\u661F\u7EA7\u94F6\u6846/\u7AE0\u8282\u57084"
+    path: ChapterFrame/ChapterNode_04
     classID: 224
     script: {fileID: 0}
     flags: 0
@@ -3824,7 +3824,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_AnchoredPosition.y
-    path: "\u661F\u7EA7\u94F6\u6846/\u7AE0\u8282\u57084"
+    path: ChapterFrame/ChapterNode_04
     classID: 224
     script: {fileID: 0}
     flags: 0
@@ -3854,7 +3854,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_AnchoredPosition.x
-    path: "\u661F\u7EA7\u94F6\u6846/\u7AE0\u8282\u57085"
+    path: ChapterFrame/ChapterNode_05
     classID: 224
     script: {fileID: 0}
     flags: 0
@@ -3893,7 +3893,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_AnchoredPosition.y
-    path: "\u661F\u7EA7\u94F6\u6846/\u7AE0\u8282\u57085"
+    path: ChapterFrame/ChapterNode_05
     classID: 224
     script: {fileID: 0}
     flags: 0
@@ -3932,7 +3932,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_AnchoredPosition.y
-    path: "\u661F\u7EA7\u94F6\u6846/\u7AE0\u8282\u57081"
+    path: ChapterFrame/ChapterNode_01
     classID: 224
     script: {fileID: 0}
     flags: 0
@@ -3971,7 +3971,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_AnchoredPosition.x
-    path: "\u661F\u7EA7\u94F6\u6846/\u7AE0\u8282\u57081"
+    path: ChapterFrame/ChapterNode_01
     classID: 224
     script: {fileID: 0}
     flags: 0
@@ -4028,7 +4028,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_LocalScale.x
-    path: "\u83B7\u5F97"
+    path: RewardGroup/RewardLabel
     classID: 224
     script: {fileID: 0}
     flags: 0
@@ -4085,7 +4085,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_LocalScale.y
-    path: "\u83B7\u5F97"
+    path: RewardGroup/RewardLabel
     classID: 224
     script: {fileID: 0}
     flags: 0
@@ -4142,7 +4142,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_LocalScale.z
-    path: "\u83B7\u5F97"
+    path: RewardGroup/RewardLabel
     classID: 224
     script: {fileID: 0}
     flags: 0
@@ -4181,7 +4181,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_LocalScale.x
-    path: "\u6B4C\u58F0\u788E\u7247"
+    path: SongFragment
     classID: 224
     script: {fileID: 0}
     flags: 0
@@ -4220,7 +4220,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_LocalScale.y
-    path: "\u6B4C\u58F0\u788E\u7247"
+    path: SongFragment
     classID: 224
     script: {fileID: 0}
     flags: 0
@@ -4259,7 +4259,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_LocalScale.z
-    path: "\u6B4C\u58F0\u788E\u7247"
+    path: SongFragment
     classID: 224
     script: {fileID: 0}
     flags: 0
@@ -4298,7 +4298,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_LocalScale.x
-    path: "\u653E\u5C04\u5708"
+    path: RadialRing
     classID: 224
     script: {fileID: 0}
     flags: 0
@@ -4337,7 +4337,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_LocalScale.y
-    path: "\u653E\u5C04\u5708"
+    path: RadialRing
     classID: 224
     script: {fileID: 0}
     flags: 0
@@ -4376,7 +4376,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_LocalScale.z
-    path: "\u653E\u5C04\u5708"
+    path: RadialRing
     classID: 224
     script: {fileID: 0}
     flags: 0
@@ -4415,7 +4415,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_LocalScale.x
-    path: "\u83B7\u5F97\u7269\u56FE\u6807"
+    path: RewardGroup/RewardIcon
     classID: 224
     script: {fileID: 0}
     flags: 0
@@ -4454,7 +4454,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_LocalScale.y
-    path: "\u83B7\u5F97\u7269\u56FE\u6807"
+    path: RewardGroup/RewardIcon
     classID: 224
     script: {fileID: 0}
     flags: 0
@@ -4493,7 +4493,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_LocalScale.z
-    path: "\u83B7\u5F97\u7269\u56FE\u6807"
+    path: RewardGroup/RewardIcon
     classID: 224
     script: {fileID: 0}
     flags: 0
@@ -4532,7 +4532,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_AnchoredPosition.y
-    path: "\u661F1"
+    path: StarGroup/Star_01
     classID: 224
     script: {fileID: 0}
     flags: 0
@@ -4571,7 +4571,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_AnchoredPosition.y
-    path: "\u661F2"
+    path: StarGroup/Star_02
     classID: 224
     script: {fileID: 0}
     flags: 0
@@ -4610,7 +4610,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_AnchoredPosition.y
-    path: "\u661F3"
+    path: StarGroup/Star_03
     classID: 224
     script: {fileID: 0}
     flags: 0
@@ -4649,7 +4649,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_LocalScale.x
-    path: "\u661F1"
+    path: StarGroup/Star_01
     classID: 224
     script: {fileID: 0}
     flags: 0
@@ -4688,7 +4688,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_LocalScale.y
-    path: "\u661F1"
+    path: StarGroup/Star_01
     classID: 224
     script: {fileID: 0}
     flags: 0
@@ -4727,7 +4727,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_LocalScale.z
-    path: "\u661F1"
+    path: StarGroup/Star_01
     classID: 224
     script: {fileID: 0}
     flags: 0
@@ -4766,7 +4766,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_LocalScale.x
-    path: "\u661F2"
+    path: StarGroup/Star_02
     classID: 224
     script: {fileID: 0}
     flags: 0
@@ -4805,7 +4805,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_LocalScale.y
-    path: "\u661F2"
+    path: StarGroup/Star_02
     classID: 224
     script: {fileID: 0}
     flags: 0
@@ -4844,7 +4844,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_LocalScale.z
-    path: "\u661F2"
+    path: StarGroup/Star_02
     classID: 224
     script: {fileID: 0}
     flags: 0
@@ -4883,7 +4883,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_LocalScale.x
-    path: "\u661F3"
+    path: StarGroup/Star_03
     classID: 224
     script: {fileID: 0}
     flags: 0
@@ -4922,7 +4922,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_LocalScale.y
-    path: "\u661F3"
+    path: StarGroup/Star_03
     classID: 224
     script: {fileID: 0}
     flags: 0
@@ -4961,7 +4961,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_LocalScale.z
-    path: "\u661F3"
+    path: StarGroup/Star_03
     classID: 224
     script: {fileID: 0}
     flags: 0
@@ -5000,7 +5000,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_LocalScale.x
-    path: "\u661F\u7EA7\u94F6\u6846/\u7AE0\u8282\u57081/\u586B\u51451"
+    path: ChapterFrame/ChapterNode_01/Fill
     classID: 224
     script: {fileID: 0}
     flags: 0
@@ -5039,7 +5039,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_LocalScale.y
-    path: "\u661F\u7EA7\u94F6\u6846/\u7AE0\u8282\u57081/\u586B\u51451"
+    path: ChapterFrame/ChapterNode_01/Fill
     classID: 224
     script: {fileID: 0}
     flags: 0
@@ -5078,7 +5078,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_LocalScale.z
-    path: "\u661F\u7EA7\u94F6\u6846/\u7AE0\u8282\u57081/\u586B\u51451"
+    path: ChapterFrame/ChapterNode_01/Fill
     classID: 224
     script: {fileID: 0}
     flags: 0
@@ -5126,7 +5126,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: localEulerAnglesRaw.x
-    path: "\u5706\u76D8/\u5E95\u5706\u76D8"
+    path: Disc/BaseDisc
     classID: 224
     script: {fileID: 0}
     flags: 16
@@ -5174,7 +5174,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: localEulerAnglesRaw.y
-    path: "\u5706\u76D8/\u5E95\u5706\u76D8"
+    path: Disc/BaseDisc
     classID: 224
     script: {fileID: 0}
     flags: 16
@@ -5222,7 +5222,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: localEulerAnglesRaw.z
-    path: "\u5706\u76D8/\u5E95\u5706\u76D8"
+    path: Disc/BaseDisc
     classID: 224
     script: {fileID: 0}
     flags: 16
@@ -5270,7 +5270,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: localEulerAnglesRaw.x
-    path: "\u7C89\u73AF"
+    path: PinkRing
     classID: 224
     script: {fileID: 0}
     flags: 16
@@ -5318,7 +5318,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: localEulerAnglesRaw.y
-    path: "\u7C89\u73AF"
+    path: PinkRing
     classID: 224
     script: {fileID: 0}
     flags: 16
@@ -5366,7 +5366,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: localEulerAnglesRaw.z
-    path: "\u7C89\u73AF"
+    path: PinkRing
     classID: 224
     script: {fileID: 0}
     flags: 16
@@ -5405,7 +5405,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: localEulerAnglesRaw.x
-    path: "\u5706\u76D8/\u5E95\u5708\u4E0A"
+    path: Disc/UpperRing
     classID: 224
     script: {fileID: 0}
     flags: 16
@@ -5444,7 +5444,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: localEulerAnglesRaw.y
-    path: "\u5706\u76D8/\u5E95\u5708\u4E0A"
+    path: Disc/UpperRing
     classID: 224
     script: {fileID: 0}
     flags: 16
@@ -5483,7 +5483,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: localEulerAnglesRaw.z
-    path: "\u5706\u76D8/\u5E95\u5708\u4E0A"
+    path: Disc/UpperRing
     classID: 224
     script: {fileID: 0}
     flags: 16
@@ -5522,7 +5522,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: localEulerAnglesRaw.x
-    path: "\u5706\u76D8/\u5E95\u5708\u4E0B"
+    path: Disc/LowerRing
     classID: 224
     script: {fileID: 0}
     flags: 16
@@ -5561,7 +5561,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: localEulerAnglesRaw.y
-    path: "\u5706\u76D8/\u5E95\u5708\u4E0B"
+    path: Disc/LowerRing
     classID: 224
     script: {fileID: 0}
     flags: 16
@@ -5600,7 +5600,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: localEulerAnglesRaw.z
-    path: "\u5706\u76D8/\u5E95\u5708\u4E0B"
+    path: Disc/LowerRing
     classID: 224
     script: {fileID: 0}
     flags: 16
@@ -5639,7 +5639,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_AnchoredPosition.x
-    path: "\u5706\u76D8/\u5E95\u5708\u4E0A"
+    path: Disc/UpperRing
     classID: 224
     script: {fileID: 0}
     flags: 0
@@ -5678,7 +5678,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_AnchoredPosition.y
-    path: "\u5706\u76D8/\u5E95\u5708\u4E0A"
+    path: Disc/UpperRing
     classID: 224
     script: {fileID: 0}
     flags: 0
@@ -5717,7 +5717,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_AnchoredPosition.x
-    path: "\u5706\u76D8/\u5E95\u5708\u4E0B"
+    path: Disc/LowerRing
     classID: 224
     script: {fileID: 0}
     flags: 0
@@ -5756,7 +5756,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_AnchoredPosition.y
-    path: "\u5706\u76D8/\u5E95\u5708\u4E0B"
+    path: Disc/LowerRing
     classID: 224
     script: {fileID: 0}
     flags: 0
@@ -5786,7 +5786,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_AnchoredPosition.y
-    path: "\u7C89\u73AF"
+    path: PinkRing
     classID: 224
     script: {fileID: 0}
     flags: 0
@@ -5807,7 +5807,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_Color.a
-    path: "\u5706\u76D8"
+    path: Disc
     classID: 114
     script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
     flags: 0
@@ -5846,7 +5846,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: localEulerAnglesRaw.x
-    path: "\u5706\u76D8/\u4E2D\u5FC3\u73AF\u7EBF"
+    path: Disc/CenterRing
     classID: 224
     script: {fileID: 0}
     flags: 16
@@ -5885,7 +5885,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: localEulerAnglesRaw.y
-    path: "\u5706\u76D8/\u4E2D\u5FC3\u73AF\u7EBF"
+    path: Disc/CenterRing
     classID: 224
     script: {fileID: 0}
     flags: 16
@@ -5924,7 +5924,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: localEulerAnglesRaw.z
-    path: "\u5706\u76D8/\u4E2D\u5FC3\u73AF\u7EBF"
+    path: Disc/CenterRing
     classID: 224
     script: {fileID: 0}
     flags: 16
@@ -5954,7 +5954,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_Color.a
-    path: "\u661F\u7EA7\u94F6\u6846/\u7AE0\u8282\u57081"
+    path: ChapterFrame/ChapterNode_01
     classID: 114
     script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
     flags: 0
@@ -5984,7 +5984,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_Color.a
-    path: "\u661F\u7EA7\u94F6\u6846/\u7AE0\u8282\u57082"
+    path: ChapterFrame/ChapterNode_02
     classID: 114
     script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
     flags: 0
@@ -6014,7 +6014,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_Color.a
-    path: "\u661F\u7EA7\u94F6\u6846/\u7AE0\u8282\u57083"
+    path: ChapterFrame/ChapterNode_03
     classID: 114
     script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
     flags: 0
@@ -6044,7 +6044,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_Color.a
-    path: "\u661F\u7EA7\u94F6\u6846/\u7AE0\u8282\u57084"
+    path: ChapterFrame/ChapterNode_04
     classID: 114
     script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
     flags: 0
@@ -6074,7 +6074,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_Color.a
-    path: "\u661F\u7EA7\u94F6\u6846/\u7AE0\u8282\u57085"
+    path: ChapterFrame/ChapterNode_05
     classID: 114
     script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
     flags: 0
@@ -6104,7 +6104,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_Color.a
-    path: "\u5706\u76D8/\u4E2D\u5FC3\u73AF\u7EBF"
+    path: Disc/CenterRing
     classID: 114
     script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
     flags: 0
@@ -6134,7 +6134,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_Color.a
-    path: "\u7C89\u73AF"
+    path: PinkRing
     classID: 114
     script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
     flags: 0
@@ -6164,7 +6164,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_Color.a
-    path: "\u661F\u7EA7\u94F6\u6846"
+    path: ChapterFrame
     classID: 114
     script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
     flags: 0
@@ -6194,7 +6194,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_Color.a
-    path: "\u5706\u76D8/\u5E95\u7BAD\u5934"
+    path: Disc/BottomArrow
     classID: 114
     script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
     flags: 0
@@ -6224,7 +6224,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_Color.a
-    path: "\u5706\u76D8/\u5E95\u5708\u4E0B"
+    path: Disc/LowerRing
     classID: 114
     script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
     flags: 0
@@ -6254,7 +6254,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_Color.a
-    path: "\u5706\u76D8/\u5E95\u5708\u4E0A"
+    path: Disc/UpperRing
     classID: 114
     script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
     flags: 0
@@ -6284,7 +6284,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_Color.a
-    path: "\u5706\u76D8/\u5E95\u5706\u76D8"
+    path: Disc/BaseDisc
     classID: 114
     script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
     flags: 0
@@ -6314,7 +6314,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_Color.a
-    path: "\u5DE6\u534A\u6D77\u87BA"
+    path: LeftShell
     classID: 114
     script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
     flags: 0
@@ -6344,7 +6344,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_Color.r
-    path: "\u6B4C\u58F0\u788E\u7247"
+    path: SongFragment
     classID: 114
     script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
     flags: 0
@@ -6374,7 +6374,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_Color.g
-    path: "\u6B4C\u58F0\u788E\u7247"
+    path: SongFragment
     classID: 114
     script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
     flags: 0
@@ -6404,7 +6404,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_Color.b
-    path: "\u6B4C\u58F0\u788E\u7247"
+    path: SongFragment
     classID: 114
     script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
     flags: 0
@@ -6434,7 +6434,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_Color.a
-    path: "\u6B4C\u58F0\u788E\u7247"
+    path: SongFragment
     classID: 114
     script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
     flags: 0
@@ -6464,7 +6464,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_Color.a
-    path: "\u9000\u51FA"
+    path: ButtonGroup/ExitButton
     classID: 114
     script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
     flags: 0
@@ -6494,7 +6494,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_Color.a
-    path: "\u4E0B\u4E00\u5173"
+    path: ButtonGroup/NextButton
     classID: 114
     script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
     flags: 0
@@ -6524,7 +6524,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_Color.a
-    path: "\u83B7\u5F97\u5708"
+    path: RewardRing
     classID: 114
     script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
     flags: 0
@@ -6554,7 +6554,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_Color.a
-    path: "\u83B7\u5F97\u6761"
+    path: RewardBar
     classID: 114
     script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
     flags: 0
@@ -6566,8 +6566,8 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    attribute: m_LocalEulerAngles.z
-    path: "\u5706\u76D8/\u5E95\u5708\u4E0B"
+    attribute: m_LocalEulerAngles.x
+    path: Disc/BaseDisc
     classID: 224
     script: {fileID: 0}
     flags: 0
@@ -6579,19 +6579,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_LocalEulerAngles.y
-    path: "\u5706\u76D8/\u5E95\u5708\u4E0B"
-    classID: 224
-    script: {fileID: 0}
-    flags: 0
-  - serializedVersion: 2
-    curve:
-      serializedVersion: 2
-      m_Curve: []
-      m_PreInfinity: 2
-      m_PostInfinity: 2
-      m_RotationOrder: 4
-    attribute: m_LocalEulerAngles.x
-    path: "\u5706\u76D8/\u5E95\u5708\u4E0B"
+    path: Disc/BaseDisc
     classID: 224
     script: {fileID: 0}
     flags: 0
@@ -6603,19 +6591,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_LocalEulerAngles.z
-    path: "\u7C89\u73AF"
-    classID: 224
-    script: {fileID: 0}
-    flags: 0
-  - serializedVersion: 2
-    curve:
-      serializedVersion: 2
-      m_Curve: []
-      m_PreInfinity: 2
-      m_PostInfinity: 2
-      m_RotationOrder: 4
-    attribute: m_LocalEulerAngles.y
-    path: "\u7C89\u73AF"
+    path: Disc/BaseDisc
     classID: 224
     script: {fileID: 0}
     flags: 0
@@ -6627,7 +6603,19 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_LocalEulerAngles.x
-    path: "\u7C89\u73AF"
+    path: PinkRing
+    classID: 224
+    script: {fileID: 0}
+    flags: 0
+  - serializedVersion: 2
+    curve:
+      serializedVersion: 2
+      m_Curve: []
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    attribute: m_LocalEulerAngles.y
+    path: PinkRing
     classID: 224
     script: {fileID: 0}
     flags: 0
@@ -6639,19 +6627,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_LocalEulerAngles.z
-    path: "\u5706\u76D8/\u5E95\u5708\u4E0A"
-    classID: 224
-    script: {fileID: 0}
-    flags: 0
-  - serializedVersion: 2
-    curve:
-      serializedVersion: 2
-      m_Curve: []
-      m_PreInfinity: 2
-      m_PostInfinity: 2
-      m_RotationOrder: 4
-    attribute: m_LocalEulerAngles.y
-    path: "\u5706\u76D8/\u5E95\u5708\u4E0A"
+    path: PinkRing
     classID: 224
     script: {fileID: 0}
     flags: 0
@@ -6663,19 +6639,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_LocalEulerAngles.x
-    path: "\u5706\u76D8/\u5E95\u5708\u4E0A"
-    classID: 224
-    script: {fileID: 0}
-    flags: 0
-  - serializedVersion: 2
-    curve:
-      serializedVersion: 2
-      m_Curve: []
-      m_PreInfinity: 2
-      m_PostInfinity: 2
-      m_RotationOrder: 4
-    attribute: m_LocalEulerAngles.x
-    path: "\u5706\u76D8/\u5E95\u5706\u76D8"
+    path: Disc/UpperRing
     classID: 224
     script: {fileID: 0}
     flags: 0
@@ -6687,7 +6651,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_LocalEulerAngles.y
-    path: "\u5706\u76D8/\u5E95\u5706\u76D8"
+    path: Disc/UpperRing
     classID: 224
     script: {fileID: 0}
     flags: 0
@@ -6699,7 +6663,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_LocalEulerAngles.z
-    path: "\u5706\u76D8/\u5E95\u5706\u76D8"
+    path: Disc/UpperRing
     classID: 224
     script: {fileID: 0}
     flags: 0
@@ -6711,7 +6675,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_LocalEulerAngles.x
-    path: "\u5706\u76D8/\u4E2D\u5FC3\u73AF\u7EBF"
+    path: Disc/LowerRing
     classID: 224
     script: {fileID: 0}
     flags: 0
@@ -6723,7 +6687,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_LocalEulerAngles.y
-    path: "\u5706\u76D8/\u4E2D\u5FC3\u73AF\u7EBF"
+    path: Disc/LowerRing
     classID: 224
     script: {fileID: 0}
     flags: 0
@@ -6735,7 +6699,43 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_LocalEulerAngles.z
-    path: "\u5706\u76D8/\u4E2D\u5FC3\u73AF\u7EBF"
+    path: Disc/LowerRing
+    classID: 224
+    script: {fileID: 0}
+    flags: 0
+  - serializedVersion: 2
+    curve:
+      serializedVersion: 2
+      m_Curve: []
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    attribute: m_LocalEulerAngles.x
+    path: Disc/CenterRing
+    classID: 224
+    script: {fileID: 0}
+    flags: 0
+  - serializedVersion: 2
+    curve:
+      serializedVersion: 2
+      m_Curve: []
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    attribute: m_LocalEulerAngles.y
+    path: Disc/CenterRing
+    classID: 224
+    script: {fileID: 0}
+    flags: 0
+  - serializedVersion: 2
+    curve:
+      serializedVersion: 2
+      m_Curve: []
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    attribute: m_LocalEulerAngles.z
+    path: Disc/CenterRing
     classID: 224
     script: {fileID: 0}
     flags: 0

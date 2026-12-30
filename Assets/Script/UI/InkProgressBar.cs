@@ -307,8 +307,12 @@ public class InkProgressBar : MonoBehaviour
         width = Mathf.Clamp(stepWidth * totalSteps, minWidth, Mathf.Max(minWidth, maxWidth));
         float outerWidth = leftPadding + width + rightPadding;
 
-        // Bar 初始宽度与边框不同，固定实际边框的右端，保持与同级爱心的相对位置。
-        float right = bar.localPosition.x + frame.localPosition.x + frame.rect.xMax;
+        // 按实际步数居中，图标和数字是同级节点，需跟随边框右端一起移动。
+        float right = outerWidth * 0.5f;
+        float oldRight = bar.localPosition.x + frame.localPosition.x + frame.rect.xMax;
+        Vector2 shift = Vector2.right * (right - oldRight);
+        if (icon != null) icon.anchoredPosition += shift;
+        if (stepText != null) stepText.rectTransform.anchoredPosition += shift;
         bar.pivot = new Vector2(1, bar.pivot.y);
         bar.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, outerWidth);
         bar.localPosition = new Vector3(right, bar.localPosition.y, bar.localPosition.z);
