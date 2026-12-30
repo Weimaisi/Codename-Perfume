@@ -2850,7 +2850,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4865867127641222981, guid: 320a197ca33a6b4409c4e811b7892834, type: 3}
       propertyPath: amount
-      value: 21
+      value: 17
       objectReference: {fileID: 0}
     - target: {fileID: 4865867127641222981, guid: 320a197ca33a6b4409c4e811b7892834, type: 3}
       propertyPath: column

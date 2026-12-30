@@ -14,6 +14,7 @@ public class GameUIManager : MonoBehaviour
 
     [Header("结算面板")]
     [SerializeField] private CompletePanel completePanel;
+    internal CompletePanel Settlement => completePanel;
 
     private RectTransform[] inkRows;
     private Vector2[] rowPositions;

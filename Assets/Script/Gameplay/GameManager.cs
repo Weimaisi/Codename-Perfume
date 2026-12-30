@@ -2,7 +2,9 @@ using UnityEngine;
 
 public class GameManager : MonoBehaviour
 {
-    [SerializeField] private Level[] levels;
+    [SerializeField] private Level tutorial;
+    [SerializeField, Tooltip("按章节顺序添加已开放的章节，最多五章。")]
+    private ChapterConfig[] chapters;
     [SerializeField] private GameUIManager ui;
     [Header("棋盘自适应")]
     [SerializeField, Tooltip("留空时自动查找 $GameplayUI/BoardArea")]
@@ -18,15 +20,22 @@ public class GameManager : MonoBehaviour
     private Rect lastArea;
     private float lastMaxScale, lastPadding;
     private bool warnedAboutSize;
+    private int chapterIndex;
+    // 0 为教程，正式关从 1 开始。线性流程只需记录本次运行各章已完成的关数。
     private int index;
+    private readonly int[] completed = new int[5];
+    private ChapterConfig Chapter => chapters[chapterIndex];
+    private Level CurrentPrefab => index == 0 ? tutorial : Chapter[index - 1].levelPrefab;
     public Level Current { get; private set; }
-    public bool Finished => Current != null && Current.Won && index == levels.Length - 1;
+    public bool Finished => Current != null && Current.Won && index == Chapter.Count &&
+        chapterIndex == chapters.Length - 1;
 
     private void Start()
     {
-        if (levels == null || levels.Length == 0 || System.Array.Exists(levels, level => level == null))
+        if (tutorial == null || chapters == null || chapters.Length == 0 || chapters.Length > completed.Length ||
+            System.Array.Exists(chapters, chapter => chapter == null || !chapter.HasValidLevels))
         {
-            Debug.LogError("请按顺序绑定关卡 Prefab。", this);
+            Debug.LogError("请绑定教程和 1～5 个章节，每章至少配置一个关卡，关卡 Prefab 不能为空。", this);
             enabled = false;
             return;
         }
@@ -38,7 +47,13 @@ public class GameManager : MonoBehaviour
         boardCamera = Camera.main;
         if (boardArea == null || boardCamera == null || !boardCamera.orthographic)
             Debug.LogWarning("棋盘自适应需要 BoardArea 和正交主相机，将保留关卡原始布局。", this);
+        if (ui != null && ui.Settlement != null) ui.Settlement.NextRequested += NextLevel;
         Load(0);
+    }
+
+    private void OnDestroy()
+    {
+        if (ui != null && ui.Settlement != null) ui.Settlement.NextRequested -= NextLevel;
     }
 
     private void Load(int next)
@@ -49,7 +64,7 @@ public class GameManager : MonoBehaviour
             Destroy(Current.gameObject);
         }
         index = next;
-        Current = Instantiate(levels[index], transform, false);
+        Current = Instantiate(CurrentPrefab, transform, false);
         PrepareBoard();
         Current.Initialize();
         Refresh();
@@ -105,7 +120,7 @@ public class GameManager : MonoBehaviour
         lastPadding = padding;
 
         // Prefab 根节点记录美术场景中的相机相对位置和比例。窗口变窄时先平移，放不下才缩小。
-        Transform layout = levels[index].transform;
+        Transform layout = CurrentPrefab.transform;
         float scale = Mathf.Min(Mathf.Min(maxScale, layout.localScale.x), Mathf.Min(
             (area.width - 2f * padding) / mapSize.x,
             (area.height - 2f * padding) / mapSize.y));
@@ -123,7 +138,6 @@ public class GameManager : MonoBehaviour
     {
         if (Input.GetKeyDown(KeyCode.Z)) Undo();
         else if (Input.GetKeyDown(KeyCode.R)) Restart();
-        else if (Current.Won && Input.GetKeyDown(KeyCode.Space)) NextLevel();
         // 与示意图保持一致，行号从上往下增加。
         else if (Pressed(KeyCode.W, KeyCode.UpArrow)) Move(Vector2Int.down);
         else if (Pressed(KeyCode.S, KeyCode.DownArrow)) Move(Vector2Int.up);
@@ -146,27 +160,48 @@ public class GameManager : MonoBehaviour
                 return;
             }
 
-            string message = Finished ? "后续关卡制作中" : "按空格进入下一关";
-            Debug.Log($"{levels[index].name} 通关！{message}", Current);
+            int previous = completed[chapterIndex];
+            var entry = Chapter[index - 1];
+            int stars = Current.GetStarCount(entry.minimumSteps);
+            RewardConfig reward = index > previous ? entry.reward : null;
+            completed[chapterIndex] = Mathf.Max(previous, index);
+            if (ui != null && ui.Settlement != null)
+                ui.Settlement.SetResult(chapterIndex, previous, completed[chapterIndex], Chapter.Count, reward, stars);
+            string message = $"{Chapter.ChapterName} {CurrentPrefab.name} 通关！{stars} 星";
+            if (reward != null) message += $"获得{reward.RewardName}";
+            Debug.Log(message, Current);
         }
         Refresh();
     }
 
     public void Undo()
     {
-        if (Current != null && Current.Undo()) Refresh();
+        if (Current != null && !Current.Won && Current.Undo()) Refresh();
     }
 
     public void Restart()
     {
-        if (Current == null) return;
+        if (Current == null || Current.Won) return;
         Current.Restart();
         Refresh();
     }
 
     public void NextLevel()
     {
-        if (Current != null && Current.Won && !Finished) Load(index + 1);
+        if (Current == null || !Current.Won) return;
+        // 教程自动切关，正式关等待结算动画结束。
+        if (index > 0 && ui != null && ui.Settlement != null && !ui.Settlement.Ready) return;
+        if (Finished)
+        {
+            Debug.Log("下一章正在制作中", this);
+            return;
+        }
+        if (index == Chapter.Count)
+        {
+            chapterIndex++;
+            Load(1);
+        }
+        else Load(index + 1);
     }
 
     private void Refresh()

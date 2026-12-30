@@ -16,6 +16,7 @@ public class Level : MonoBehaviour
     private Cell[] cells;
     private Cell start;
     private Cell npcCell;
+    private bool exhaustedOnLastTarget;
     public Player Actor { get; private set; }
     public bool Won { get; private set; }
     public bool CanUndo => history.Count > 0;
@@ -24,6 +25,7 @@ public class Level : MonoBehaviour
     {
         public Player.State player;
         public InkColor?[] paint;
+        public bool exhaustedOnLastTarget;
     }
 
     public void Initialize()
@@ -51,6 +53,7 @@ public class Level : MonoBehaviour
     public void Restart()
     {
         history.Clear();
+        exhaustedOnLastTarget = false;
         foreach (Cell cell in cells) cell.SetPaint(null);
         Actor.Enter(start, Vector2Int.down, true);
         Won = CheckWin();
@@ -65,8 +68,16 @@ public class Level : MonoBehaviour
         // 只记录有效移动。每格的颜色同时决定是否走过、是否完成目标。
         var paint = new InkColor?[cells.Length];
         for (int i = 0; i < cells.Length; i++) paint[i] = cells[i].Paint;
-        history.Push(new Snapshot { player = Actor.Current, paint = paint });
+        history.Push(new Snapshot
+        {
+            player = Actor.Current,
+            paint = paint,
+            exhaustedOnLastTarget = exhaustedOnLastTarget
+        });
         Actor.Enter(next, direction);
+        // 地块不可重复进入，通关时最后一次正确染色就是最后一个目标。
+        // 之后走向 NPC 消耗的颜料不影响三星。
+        if (next.Completed) exhaustedOnLastTarget = Actor.Current.Color == InkColor.None;
         Won = CheckWin();
         return true;
     }
@@ -77,29 +88,28 @@ public class Level : MonoBehaviour
         Snapshot previous = history.Pop();
         for (int i = 0; i < cells.Length; i++) cells[i].SetPaint(previous.paint[i]);
         Actor.Restore(previous.player);
+        exhaustedOnLastTarget = previous.exhaustedOnLastTarget;
         Won = CheckWin();
         return true;
     }
 
-    private bool CheckWin()
+    internal int GetStarCount(int minimumSteps)
     {
-        if (!AllGoalsReached()) return false;
-        if (npcCell == null) return true;
-
-        // 用逻辑坐标判断四向相邻，不受美术位置偏移影响。
-        Vector2Int offset = Actor.Current.cell.Position - npcCell.Position;
-        return Mathf.Abs(offset.x) + Mathf.Abs(offset.y) == 1;
+        if (!Won) return 0;
+        if (exhaustedOnLastTarget) return 3;
+        return history.Count <= minimumSteps ? 1 : 2;
     }
 
-    private bool AllGoalsReached()
+    private bool CheckWin()
     {
-        bool hasGoal = false;
-        foreach (Cell cell in cells)
+        // NPC 仅决定何时检查目标，不参与染色判定和评分。
+        if (npcCell != null)
         {
-            if (cell.Target == InkColor.None) continue;
-            hasGoal = true;
-            if (!cell.Completed) return false;
+            Vector2Int offset = Actor.Current.cell.Position - npcCell.Position;
+            if (Mathf.Abs(offset.x) + Mathf.Abs(offset.y) != 1) return false;
         }
-        return hasGoal;
+        foreach (Cell target in targets)
+            if (!target.Completed) return false;
+        return targets.Count > 0;
     }
 }

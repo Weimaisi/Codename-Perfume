@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45accba95bdea734484a23e9fdde5a67, type: 3}
+  m_Name: Chapter01
+  m_EditorClassIdentifier: 
+  chapterName: "\u7B2C\u4E00\u7AE0"
+  levels:
+  - levelPrefab: {fileID: 12, guid: 6e31d31756fd3b64b9f96ed8e9ca0df1, type: 3}
+    minimumSteps: 9
+    reward: {fileID: 0}
+  - levelPrefab: {fileID: 12, guid: e3c52972eb2f56240bab0e40d6a7f91d, type: 3}
+    minimumSteps: 16
+    reward: {fileID: 11400000, guid: 706c7360b9b402d48a33a31c46867bea, type: 2}

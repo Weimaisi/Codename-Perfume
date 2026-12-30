@@ -10571,10 +10571,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 55ae69ef2f8a6ad4da60e78547ffdee9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  levels:
-  - {fileID: 12, guid: af79cb7fc04f2ed47b60149b75e09df9, type: 3}
-  - {fileID: 12, guid: 6e31d31756fd3b64b9f96ed8e9ca0df1, type: 3}
-  - {fileID: 12, guid: e3c52972eb2f56240bab0e40d6a7f91d, type: 3}
+  tutorial: {fileID: 12, guid: af79cb7fc04f2ed47b60149b75e09df9, type: 3}
+  chapters:
+  - {fileID: 11400000, guid: 1c4c61abff684944db95564e780970eb, type: 2}
   ui: {fileID: 736722283}
   boardArea: {fileID: 1004629491}
   maxScale: 1
