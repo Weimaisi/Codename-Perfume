@@ -11,7 +11,13 @@ public sealed class CompletePanel : MonoBehaviour
     [SerializeField] private Image darkMask;
     [SerializeField] private Shader blurShader;
 
+    [SerializeField] private Button nextButton;
+    [SerializeField] private Button exitButton;
+
     [Header("章节与奖励")]
+    [SerializeField] private Image chapterFrame;
+    [SerializeField, Tooltip("按点亮顺序绑定三颗爱心")]
+    private GameObject[] starIcons = new GameObject[3];
     [SerializeField] private Image[] chapterFills;
     [SerializeField] private GameObject rewardGroup;
     [SerializeField] private Image rewardIcon;
@@ -23,9 +29,19 @@ public sealed class CompletePanel : MonoBehaviour
     [SerializeField, Range(0f, 1f), Tooltip("背景暗度，0 不压暗，1 为纯黑")]
     private float darkness = 0.45f;
 
-    private const float WinDelay = 0.8f;
-    private const float FadeDuration = 0.3f;
-    private const float ContentDelay = 0.2f;
+    [Header("结算入场（秒）")]
+    [SerializeField, Min(0f)] private float winDelay = 0.8f;
+    [SerializeField, Min(0.01f)] private float fadeDuration = 0.3f;
+    [SerializeField, Min(0f), Tooltip("从背景开始淡入到显示结算内容的间隔")]
+    private float contentDelay = 0.2f;
+
+    [Header("章节进度动画")]
+    [SerializeField, Min(0f), Tooltip("相对入场动画起点的秒数")]
+    private float progressStart = 3f;
+    [SerializeField, Min(0.01f)] private float riseDuration = 0.1f;
+    [SerializeField, Min(0.01f)] private float fallDuration = 0.15f;
+    [SerializeField, Min(1f)] private float peakScale = 1.5f;
+
     private const int Downsample = 4;
     private const int BlurPasses = 3;
 
@@ -36,10 +52,7 @@ public sealed class CompletePanel : MonoBehaviour
     private Material blurMaterial;
     private float appliedStrength;
     private Animator animator;
-    private Button nextButton;
-    private Button exitButton;
     private Image currentFill;
-    private Image chapterFrame;
     private float previousProgress;
     private float targetProgress;
     private bool skipRequested;
@@ -47,15 +60,44 @@ public sealed class CompletePanel : MonoBehaviour
     internal event System.Action NextRequested;
     internal bool Ready => isActiveAndEnabled && nextButton.enabled;
 
+    // 结算面板可能初始隐藏，关卡开始前也要检查，避免通关锁定后才发现缺少按钮。
+    internal string ConfigurationError(int chapterCount)
+    {
+        if (!enabled || content == null || GetComponentInParent<Canvas>(true) == null)
+            return "请检查结算面板是否启用，以及 Content 和父 Canvas。";
+        if (backdrop == null || blurImage == null || darkMask == null || blurShader == null)
+            return "请检查结算背景、模糊图、遮罩和 Shader。";
+        if (nextButton == null || exitButton == null || nextButton == exitButton ||
+            !nextButton.interactable || !exitButton.interactable)
+            return "请绑定两个不同且可交互的下一关和退出按钮。";
+        if (starIcons == null || starIcons.Length != 3 || System.Array.Exists(starIcons, star => star == null))
+            return "结算面板需要绑定三颗爱心。";
+        if (chapterFrame == null || chapterFills == null || chapterFills.Length < chapterCount ||
+            System.Array.Exists(chapterFills, fill => fill == null))
+            return $"请绑定章节外框及至少 {chapterCount} 个有效章节进度图。";
+        if (rewardGroup == null || rewardIcon == null || rewardName == null)
+            return "请检查奖励组、图标和名称引用。";
+        Animator player = content.GetComponent<Animator>();
+        if (player == null || !player.enabled || player.runtimeAnimatorController == null ||
+            player.runtimeAnimatorController.animationClips.Length == 0 || player.speed <= 0f)
+            return "结算内容需要可播放的 Animator 和动画控制器。";
+        return null;
+    }
+
     private void Awake()
     {
+        string error = ConfigurationError(1);
+        if (error != null)
+        {
+            Debug.LogError(error, this);
+            enabled = false;
+            return;
+        }
         canvasRect = (RectTransform)GetComponentInParent<Canvas>().rootCanvas.transform;
         backdropRect = (RectTransform)backdrop.transform;
         animator = content.GetComponent<Animator>();
-        chapterFrame = content.transform.Find("ChapterFrame").GetComponent<Image>();
-        Transform buttons = content.transform.Find("ButtonGroup");
-        nextButton = buttons.Find("NextButton").GetComponent<Button>();
-        exitButton = buttons.Find("ExitButton").GetComponent<Button>();
+        // 结算与背景淡入使用同一时间源，暂停游戏时也能完成并解锁按钮。
+        animator.updateMode = AnimatorUpdateMode.UnscaledTime;
         // 全局 Submit 绑定了空格，下一关按钮仅通过指针点击触发。
         nextButton.navigation = new Navigation { mode = Navigation.Mode.None };
         nextButton.onClick.AddListener(() => NextRequested?.Invoke());
@@ -64,10 +106,8 @@ public sealed class CompletePanel : MonoBehaviour
 
     internal void SetResult(int chapter, int previous, int completed, int total, RewardConfig reward, int stars)
     {
-        // StarGroup 的子节点按点亮顺序排列，保留原动画的错峰入场和底槽。
-        Transform starGroup = content.transform.Find("StarGroup");
-        for (int i = 0; i < starGroup.childCount; i++)
-            starGroup.GetChild(i).gameObject.SetActive(i < stars);
+        for (int i = 0; i < starIcons.Length; i++)
+            starIcons[i].SetActive(i < stars);
 
         previousProgress = (float)previous / total;
         targetProgress = (float)completed / total;
@@ -105,7 +145,7 @@ public sealed class CompletePanel : MonoBehaviour
 
     private IEnumerator Show()
     {
-        float showAt = Time.unscaledTime + WinDelay;
+        float showAt = Time.unscaledTime + winDelay;
         while (!skipRequested && Time.unscaledTime < showAt)
             yield return null;
         // 等 Overlay HUD 绘制完成，截取不含结算内容的画面。
@@ -115,17 +155,24 @@ public sealed class CompletePanel : MonoBehaviour
         ScreenCapture.CaptureScreenshotIntoRenderTexture(snapshot);
         UpdateBackground();
         float start = Time.unscaledTime;
-        while (!skipRequested && backdrop.alpha < 1f)
+        while (!skipRequested && (backdrop.alpha < 1f || !content.activeSelf))
         {
             float elapsed = Time.unscaledTime - start;
-            backdrop.alpha = Mathf.SmoothStep(0f, 1f, elapsed / FadeDuration);
-            if (!content.activeSelf && elapsed >= ContentDelay) content.SetActive(true);
+            backdrop.alpha = Mathf.SmoothStep(0f, 1f, elapsed / fadeDuration);
+            if (!content.activeSelf && elapsed >= contentDelay) content.SetActive(true);
             yield return null;
         }
 
+        bool checkedTiming = false;
         while (!skipRequested)
         {
             AnimatorStateInfo state = animator.GetCurrentAnimatorStateInfo(0);
+            if (!checkedTiming && state.length > 0f)
+            {
+                checkedTiming = true;
+                if (progressStart + riseDuration + fallDuration > state.length)
+                    Debug.LogWarning("章节进度动画超出入场时长，请缩短起始延迟或回弹时间。", this);
+            }
             if (state.normalizedTime >= 1f) break;
             UpdateProgress(state.normalizedTime * state.length);
             yield return null;
@@ -135,7 +182,9 @@ public sealed class CompletePanel : MonoBehaviour
         {
             backdrop.alpha = 1f;
             content.SetActive(true);
-            animator.Play("Complete_In", 0, 1f);
+            // 延迟期间也允许跳过，先让刚启用的 Animator 进入默认状态。
+            animator.Update(0f);
+            animator.Play(animator.GetCurrentAnimatorStateInfo(0).fullPathHash, 0, 1f);
             animator.Update(0f);
         }
 
@@ -154,13 +203,14 @@ public sealed class CompletePanel : MonoBehaviour
 
     private void UpdateProgress(float time)
     {
-        // 跟随 Complete_In 原有的 3 秒起跳、3.1 秒峰值和 3.25 秒回落节奏。
-        const float start = 3f, peak = 3.1f, end = 3.25f;
-        if (currentFill == null || time < start || previousProgress == targetProgress) return;
-        currentFill.fillAmount = Mathf.SmoothStep(previousProgress, targetProgress, (time - start) / (end - start));
+        if (currentFill == null || time < progressStart || previousProgress == targetProgress) return;
+        float peak = progressStart + riseDuration;
+        float end = peak + fallDuration;
+        float progress = (time - progressStart) / (end - progressStart);
+        currentFill.fillAmount = Mathf.SmoothStep(previousProgress, targetProgress, progress);
         float scale = time < peak
-            ? Mathf.SmoothStep(1f, 1.5f, (time - start) / (peak - start))
-            : Mathf.SmoothStep(1.5f, 1f, (time - peak) / (end - peak));
+            ? Mathf.SmoothStep(1f, peakScale, (time - progressStart) / (peak - progressStart))
+            : Mathf.SmoothStep(peakScale, 1f, (time - peak) / (end - peak));
         currentFill.rectTransform.localScale = Vector3.one * scale;
     }
 
@@ -247,7 +297,7 @@ public sealed class CompletePanel : MonoBehaviour
     private void OnDisable()
     {
         StopAllCoroutines();
-        blurImage.texture = null;
+        if (blurImage != null) blurImage.texture = null;
         Destroy(snapshot);
         Destroy(blurred);
         Destroy(blurMaterial);

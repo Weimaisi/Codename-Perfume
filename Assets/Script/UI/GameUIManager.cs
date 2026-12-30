@@ -3,6 +3,7 @@ using UnityEngine;
 public class GameUIManager : MonoBehaviour
 {
     [Header("颜料进度条设置")]
+    [SerializeField] private RectTransform inkPanel;
     [SerializeField] private InkProgressBar redBar;
     [SerializeField] private InkProgressBar yellowBar;
     [SerializeField] private InkProgressBar blueBar;
@@ -16,6 +17,16 @@ public class GameUIManager : MonoBehaviour
     [SerializeField] private CompletePanel completePanel;
     internal CompletePanel Settlement => completePanel;
 
+    private void Awake()
+    {
+        if (nodeRingPanel == null || !nodeRingPanel.HasReferences)
+        {
+            Debug.LogWarning("节点环缺少底图、配置或节点模板及其图片引用，已跳过节点环刷新。", this);
+            if (nodeRingPanel != null) nodeRingPanel.gameObject.SetActive(false);
+            nodeRingPanel = null;
+        }
+    }
+
     private RectTransform[] inkRows;
     private Vector2[] rowPositions;
     private readonly Vector2[] moveStarts = new Vector2[3];
@@ -25,10 +36,10 @@ public class GameUIManager : MonoBehaviour
 
     internal void AlignInkPanel(float centerX)
     {
-        if (redBar == null || !(redBar.transform.parent is RectTransform panel)) return;
+        if (inkPanel == null) return;
         // HUD 铺满屏幕，横向锚点跟随棋盘，纵向留白由场景控制。
-        panel.anchorMin = new Vector2(centerX, panel.anchorMin.y);
-        panel.anchorMax = new Vector2(centerX, panel.anchorMax.y);
+        inkPanel.anchorMin = new Vector2(centerX, inkPanel.anchorMin.y);
+        inkPanel.anchorMax = new Vector2(centerX, inkPanel.anchorMax.y);
     }
 
     public void Refresh(int levelNumber, Level level, bool finished)

@@ -7,7 +7,7 @@ public class GameManager : MonoBehaviour
     private ChapterConfig[] chapters;
     [SerializeField] private GameUIManager ui;
     [Header("棋盘自适应")]
-    [SerializeField, Tooltip("留空时自动查找 $GameplayUI/BoardArea")]
+    [SerializeField, Tooltip("用于约束棋盘布局的 UI 区域")]
     private RectTransform boardArea;
     [SerializeField, Min(0.01f)] private float maxScale = 0.75f;
     [SerializeField, Min(0f), Tooltip("棋盘四边的留白，单位为世界单位")]
@@ -35,19 +35,23 @@ public class GameManager : MonoBehaviour
         if (tutorial == null || chapters == null || chapters.Length == 0 || chapters.Length > completed.Length ||
             System.Array.Exists(chapters, chapter => chapter == null || !chapter.HasValidLevels))
         {
-            Debug.LogError("请绑定教程和 1～5 个章节，每章至少配置一个关卡，关卡 Prefab 不能为空。", this);
+            Debug.LogError("请绑定教程和 1～5 个章节，每章至少配置一个关卡，关卡 Prefab 不能为空，最少步数必须为正。", this);
             enabled = false;
             return;
         }
-        if (boardArea == null)
+        string error = ui == null || ui.Settlement == null
+            ? "请绑定 GameUIManager 和结算面板。"
+            : ui.Settlement.ConfigurationError(chapters.Length);
+        if (error != null)
         {
-            GameObject area = GameObject.Find("/$GameplayUI/BoardArea");
-            if (area != null) boardArea = area.GetComponent<RectTransform>();
+            Debug.LogError(error, this);
+            enabled = false;
+            return;
         }
         boardCamera = Camera.main;
         if (boardArea == null || boardCamera == null || !boardCamera.orthographic)
             Debug.LogWarning("棋盘自适应需要 BoardArea 和正交主相机，将保留关卡原始布局。", this);
-        if (ui != null && ui.Settlement != null) ui.Settlement.NextRequested += NextLevel;
+        ui.Settlement.NextRequested += NextLevel;
         Load(0);
     }
 
@@ -66,7 +70,20 @@ public class GameManager : MonoBehaviour
         index = next;
         Current = Instantiate(CurrentPrefab, transform, false);
         PrepareBoard();
-        Current.Initialize();
+        try
+        {
+            Current.Initialize();
+        }
+        catch (System.InvalidOperationException error)
+        {
+            // 无效关卡不能继续接收输入，否则后续每次移动都会触发次生错误。
+            Debug.LogException(error, Current);
+            Current.gameObject.SetActive(false);
+            Destroy(Current.gameObject);
+            Current = null;
+            enabled = false;
+            return;
+        }
         Refresh();
     }
 
@@ -75,11 +92,10 @@ public class GameManager : MonoBehaviour
         mapSize = Vector2.zero;
         if (boardArea == null || boardCamera == null || !boardCamera.orthographic) return;
 
-        Transform art = Current.transform.Find("ArtRoot");
-        SpriteRenderer map = art != null ? art.GetComponentInChildren<SpriteRenderer>() : null;
+        SpriteRenderer map = Current.Map;
         if (map == null || map.sprite == null)
         {
-            Debug.LogWarning($"{Current.name} 的 ArtRoot 下缺少地图 Sprite，保留原始布局。", Current);
+            Debug.LogWarning($"{Current.name} 未绑定地图渲染器或缺少地图 Sprite，保留原始布局。", Current);
             return;
         }
 
@@ -136,6 +152,7 @@ public class GameManager : MonoBehaviour
 
     private void Update()
     {
+        if (Time.timeScale == 0f) return;
         if (Input.GetKeyDown(KeyCode.Z)) Undo();
         else if (Input.GetKeyDown(KeyCode.R)) Restart();
         // 与示意图保持一致，行号从上往下增加。

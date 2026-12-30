@@ -108,6 +108,9 @@ MonoBehaviour:
   ring: {fileID: 6153061516402454355}
   nodeTemplate: {fileID: 2365176557980029268}
   visualConfig: {fileID: 11400000, guid: 6e4b6b6a842a4d68b7aafd0ec2d0b474, type: 2}
+  referencePosition: {x: 2.89, y: -2.2632}
+  referenceScale: 0.6123589
+  strokeWidth: 11
   angleStep: 41
 --- !u!1 &1868625792039651072
 GameObject:

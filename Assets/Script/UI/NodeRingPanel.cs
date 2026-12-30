@@ -7,7 +7,16 @@ public class NodeRingPanel : MonoBehaviour
     [SerializeField] private Image ring;
     [SerializeField] private NodeRingItem nodeTemplate;
     [SerializeField] private NodeRingVisualConfig visualConfig;
+
+    [Header("节点环布局")]
+    [SerializeField, Tooltip("原正交相机坐标下相对画面中心的位置")]
+    private Vector2 referencePosition = new Vector2(2.89f, -2.2632f);
+    [SerializeField, Min(0.01f)] private float referenceScale = 0.6123589f;
+    [SerializeField, Min(0f), Tooltip("环的描边宽度，节点中心位于描边中线")]
+    private float strokeWidth = 11f;
     [SerializeField, Range(0f, 90f)] private float angleStep = 41f;
+
+    internal bool HasReferences => ring != null && visualConfig != null && nodeTemplate != null && nodeTemplate.HasImages;
 
     private Level boundLevel;
     private readonly List<Cell> orderedTargets = new List<Cell>();
@@ -21,8 +30,8 @@ public class NodeRingPanel : MonoBehaviour
         // 原场景正交相机可视高度为 10，按 HUD 高度保持环与少女的相对构图。
         float units = hud.rect.height / 10f;
         var panel = (RectTransform)transform;
-        panel.anchoredPosition = new Vector2(2.89f, -2.2632f) * units;
-        panel.localScale = Vector3.one * (0.6123589f * units / 100f);
+        panel.anchoredPosition = referencePosition * units;
+        panel.localScale = Vector3.one * (referenceScale * units / 100f);
     }
 
     internal void Refresh(Level level)
@@ -41,7 +50,7 @@ public class NodeRingPanel : MonoBehaviour
         {
             Cell target = orderedTargets[i];
             var style = visualConfig.GetStyle(target.Target);
-            if (style != null) nodes[i].SetCompleted(target.Completed, style);
+            if (nodes[i].gameObject.activeSelf && style != null) nodes[i].SetCompleted(target.Completed, style);
         }
     }
 
@@ -56,14 +65,23 @@ public class NodeRingPanel : MonoBehaviour
             nodes.Add(node);
         }
 
-        // 节点中心落在 11 像素描边的中线上，限制总角度以保持在左半环。
-        Vector2 radius = (ring.rectTransform.rect.size - Vector2.one * 11f) * 0.5f;
+        // 限制总角度以保持在左半环。
+        Vector2 size = ring.rectTransform.rect.size;
+        float diameter = Mathf.Min(size.x, size.y);
+        if (strokeWidth >= diameter)
+            Debug.LogWarning($"{name} 的描边宽度应小于环的短边，已限制节点半径。", this);
+        Vector2 radius = (size - Vector2.one * Mathf.Min(strokeWidth, diameter)) * 0.5f;
         float step = count > 1 ? Mathf.Min(angleStep, 180f / (count - 1)) : 0f;
         for (int i = 0; i < nodes.Count; i++)
         {
             var style = i < count ? visualConfig.GetStyle(orderedTargets[i].Target) : null;
-            nodes[i].gameObject.SetActive(style != null);
-            if (style == null) continue;
+            bool valid = style != null && style.dark != null && style.bright != null && style.frame != null;
+            nodes[i].gameObject.SetActive(valid);
+            if (!valid)
+            {
+                if (i < count) Debug.LogWarning($"{name} 缺少 {orderedTargets[i].Target} 节点素材。", visualConfig);
+                continue;
+            }
 
             float angle = 180f - ((count - 1) * 0.5f - i) * step;
             // 下方节点路程较长，先出发，避免节点交叉。

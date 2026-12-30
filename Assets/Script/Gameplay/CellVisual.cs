@@ -29,6 +29,8 @@ public class CellVisual : MonoBehaviour
     internal void Initialize(CellVisualConfig chapter, CellType type, GroundType shape,
         InkColor ink, InkColor target, GameObject customNPC)
     {
+        if (ground == null || growth == null || itemVisual == null || effectRoot == null)
+            throw new System.InvalidOperationException($"{name} 缺少 Ground、Growth、ItemVisual 或 EffectRoot 引用。");
         config = chapter;
         bucket = ink;
         // 桶的方向图已按来源绘制，圆角翻转会颠倒来色方向。
@@ -37,15 +39,6 @@ public class CellVisual : MonoBehaviour
         isCorner = shape != GroundType.Normal;
         ground.flipX = shape == GroundType.TopRight || shape == GroundType.BottomRight;
         ground.flipY = shape == GroundType.BottomLeft || shape == GroundType.BottomRight;
-        // 兼容已简化层级但尚未绑定引用的 Cell，仅在初始化时查找。
-        if (itemVisual == null)
-        {
-            Transform item = transform.Find("ItemVisual");
-            if (item != null) itemVisual = item.GetComponent<SpriteRenderer>();
-        }
-        if (effectRoot == null) effectRoot = transform.Find("EffectRoot");
-        if (itemVisual == null || effectRoot == null)
-            throw new System.InvalidOperationException($"{name} 缺少 ItemVisual 的 SpriteRenderer 或 EffectRoot 挂点。");
         itemVisual.gameObject.SetActive(false);
         effectRoot.gameObject.SetActive(true);
 
@@ -87,12 +80,10 @@ public class CellVisual : MonoBehaviour
         if (!firstVisit && (!completed || displayed != paint)) ClearEffects();
         StopGrowth();
 
-        // 撤回时整盘都会刷新，未变化的格子保留原有生长物实例。
         if (!paint.HasValue || displayed != paint)
         {
             displayed = paint;
             var data = config.GetPaint(paint.GetValueOrDefault());
-            // 一笔画不重复入格，撤回后仍经过的桶保留首次入格时选定的图。
             ground.sprite = bucket != InkColor.None && paint.HasValue
                 ? config.GetInkGround(bucket, paint.Value, direction)
                 : isCorner ? data?.cornerGround ?? data?.ground : data?.ground;

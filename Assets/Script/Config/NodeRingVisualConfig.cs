@@ -46,10 +46,25 @@ public class NodeRingVisualConfig : ScriptableObject
         // InkColor 的值本身是颜料掩码，这里用每个颜色各占一位来区分不同组合。
         int colors = 0;
         foreach (Cell target in targets) colors |= 1 << (int)target.Target;
-        foreach (Ring ring in rings)
+        foreach (Ring ring in rings ?? System.Array.Empty<Ring>())
         {
+            if (ring?.nodeOrder == null || ring.nodeOrder.Length == 0)
+            {
+                Debug.LogWarning($"{name} 存在空的节点环颜色组合。", this);
+                continue;
+            }
             int combination = 0;
-            foreach (InkColor color in ring.nodeOrder) combination |= 1 << (int)color;
+            foreach (InkColor color in ring.nodeOrder)
+            {
+                int bit = 1 << (int)color;
+                if (GetStyle(color) == null || (combination & bit) != 0)
+                {
+                    Debug.LogWarning($"{name} 节点环颜色重复或无效：{color}。", this);
+                    combination = 0;
+                    break;
+                }
+                combination |= bit;
+            }
             if (combination != colors) continue;
 
             foreach (InkColor color in ring.nodeOrder)

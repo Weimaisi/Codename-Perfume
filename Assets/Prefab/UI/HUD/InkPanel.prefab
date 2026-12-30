@@ -1221,10 +1221,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   bar: {fileID: 207114781711922646}
   frame: {fileID: 5126865724091076929}
+  fillMask: {fileID: 1336226671507966243}
   fill: {fileID: 8643328377573500878}
   dividers: {fileID: 6245069200754202163}
   divider: {fileID: 6075687370124781454}
   icon: {fileID: 5909438950642658645}
+  stepText: {fileID: 1045590253318971012}
   stepWidth: 20
   minWidth: 50
   maxWidth: 600
@@ -1289,10 +1291,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   bar: {fileID: 3723835000730620993}
   frame: {fileID: 8139936853321046579}
+  fillMask: {fileID: 1727003378007910323}
   fill: {fileID: 1760928465696590351}
   dividers: {fileID: 2817208219914537698}
   divider: {fileID: 5586452319914890625}
   icon: {fileID: 2800904570789693642}
+  stepText: {fileID: 1515979985122904331}
   stepWidth: 20
   minWidth: 50
   maxWidth: 600
@@ -1829,10 +1833,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   bar: {fileID: 5714338915345793587}
   frame: {fileID: 2789103658748779775}
+  fillMask: {fileID: 6115563474582653943}
   fill: {fileID: 1347098444030095856}
   dividers: {fileID: 9034223342752310221}
   divider: {fileID: 7135241815187749446}
   icon: {fileID: 6457321308800650236}
+  stepText: {fileID: 2796747036933229605}
   stepWidth: 20
   minWidth: 50
   maxWidth: 600

@@ -10237,6 +10237,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2bf13e4107f40cf4db331cf7b0b4c4a1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  inkPanel: {fileID: 2033644738}
   redBar: {fileID: 1834546792}
   yellowBar: {fileID: 275369343}
   blueBar: {fileID: 1000087289}

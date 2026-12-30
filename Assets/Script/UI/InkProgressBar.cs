@@ -13,10 +13,12 @@ public class InkProgressBar : MonoBehaviour
 {
     [SerializeField] private RectTransform bar;
     [SerializeField] private RectTransform frame;
+    [SerializeField] private RectTransform fillMask;
     [SerializeField] private RectTransform fill;
     [SerializeField] private RectTransform dividers;
     [SerializeField] private RectTransform divider;
     [SerializeField] private RectTransform icon;
+    [SerializeField] private TextMeshProUGUI stepText;
 
     [Header("槽内宽度（不含边框）")]
     [SerializeField, Min(1)] private float stepWidth = 20f;
@@ -54,6 +56,7 @@ public class InkProgressBar : MonoBehaviour
 
     private void OnValidate()
     {
+        maxWidth = Mathf.Max(minWidth, maxWidth);
         previewTotal = Mathf.Clamp(previewTotal, 1, 100);
         previewCurrent = Mathf.Clamp(previewCurrent, 0, previewTotal);
         // Inspector 序列化期间不能创建或销毁对象，交给编辑模式的下一帧处理。
@@ -133,14 +136,12 @@ public class InkProgressBar : MonoBehaviour
 #endif
 
     private readonly List<RectTransform> lines = new List<RectTransform>();
-    private TextMeshProUGUI stepText;
     private Vector3 textBaseScale;
     private float pulseElapsed;
     private bool pulsing;
     private int displayedSteps = -1;
     private int displayedTotal = -1;
     private float width;
-    private RectTransform fillMask;
     private float roundEndWidth;
     private float shownRatio;
     private float startRatio;
@@ -157,26 +158,8 @@ public class InkProgressBar : MonoBehaviour
         StopPulse();
     }
 
-    // 添加组件时按现有层级预填引用。
-    private void Reset()
-    {
-        bar = transform.Find("Bar") as RectTransform;
-        if (bar == null) return;
-        frame = bar.Find("Frame") as RectTransform;
-        fill = (bar.Find("FillMask/Fill") ?? bar.Find("Fill")) as RectTransform;
-        dividers = bar.Find("Dividers") as RectTransform;
-        divider = bar.Find("Dividers/Divider") as RectTransform;
-        icon = transform.Find("Icon") as RectTransform;
-    }
-
     public void Refresh(int currentSteps, int totalSteps)
     {
-        // 重新创建 Fill 后原引用可能丢失；仅在首次布局前解析遮罩层级。
-        if (bar != null && displayedTotal < 0 && fillMask == null)
-        {
-            fillMask = bar.Find("FillMask") as RectTransform;
-            if (fillMask != null) fill = fillMask.Find("Fill") as RectTransform;
-        }
         if (bar == null || frame == null || fill == null || dividers == null || divider == null)
         {
             Debug.LogError("请检查颜料进度条的组件引用。", this);
@@ -184,11 +167,6 @@ public class InkProgressBar : MonoBehaviour
         }
 
         // 数字直接反映当前步数，不跟随遮罩动画逐帧取整。旧场景可不配置文字。
-        if (displayedSteps < 0)
-        {
-            Transform label = transform.Find("StepText");
-            if (label != null) stepText = label.GetComponent<TextMeshProUGUI>();
-        }
         bool stepsChanged = displayedSteps != currentSteps;
         bool firstRefresh = displayedSteps < 0;
         if (stepsChanged)

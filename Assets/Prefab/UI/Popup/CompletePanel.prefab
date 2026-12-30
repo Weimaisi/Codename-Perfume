@@ -1674,6 +1674,13 @@ MonoBehaviour:
   blurImage: {fileID: 5975901085957257059}
   darkMask: {fileID: 1593096595711706759}
   blurShader: {fileID: 4800000, guid: a952f3dcf511254469b0d9df5390a8f4, type: 3}
+  nextButton: {fileID: 8466158608780472269}
+  exitButton: {fileID: 4377868630026929250}
+  chapterFrame: {fileID: 5648704032038966748}
+  starIcons:
+  - {fileID: 3067229347082187362}
+  - {fileID: 6314910457049996617}
+  - {fileID: 1116900827402926023}
   chapterFills:
   - {fileID: 4438278707860490800}
   - {fileID: 2017532817899506252}
@@ -1685,6 +1692,13 @@ MonoBehaviour:
   rewardName: {fileID: 865796137753350470}
   blurStrength: 0.2
   darkness: 0.45
+  winDelay: 0.8
+  fadeDuration: 0.3
+  contentDelay: 0.2
+  progressStart: 3
+  riseDuration: 0.1
+  fallDuration: 0.15
+  peakScale: 1.5
 --- !u!1 &6200560201230919832
 GameObject:
   m_ObjectHideFlags: 0

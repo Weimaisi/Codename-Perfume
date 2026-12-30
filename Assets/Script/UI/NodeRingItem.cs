@@ -7,6 +7,8 @@ public class NodeRingItem : MonoBehaviour
     [SerializeField] private Image icon;
     [SerializeField] private Image rotateFrame;
 
+    internal bool HasImages => icon != null && rotateFrame != null;
+
     [Header("动画设置")]
     [SerializeField, Min(0.01f)] private float entranceDuration = 0.65f;
     [UnityEngine.Serialization.FormerlySerializedAs("frameRotateDuration")]

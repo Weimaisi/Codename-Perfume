@@ -19,6 +19,6 @@ public sealed class ChapterConfig : ScriptableObject
     internal string ChapterName => chapterName;
     internal int Count => levels.Length;
     internal LevelEntry this[int index] => levels[index];
-    internal bool HasValidLevels => levels.Length > 0 &&
-        System.Array.TrueForAll(levels, entry => entry != null && entry.levelPrefab != null);
+    internal bool HasValidLevels => levels != null && levels.Length > 0 &&
+        System.Array.TrueForAll(levels, entry => entry != null && entry.levelPrefab != null && entry.minimumSteps > 0);
 }

@@ -5,6 +5,9 @@ public class Level : MonoBehaviour
 {
     [SerializeField, Tooltip("本关所有格子共用的章节美术资源")]
     private CellVisualConfig visualConfig;
+    [SerializeField, Tooltip("用于计算棋盘尺寸和中心的地图精灵")]
+    private SpriteRenderer map;
+    internal SpriteRenderer Map => map;
     [SerializeField, Tooltip("从起点依次移动，UDLR 对应上下左右")]
     private string hintRoute;
     public string HintRoute => hintRoute;
@@ -24,7 +27,6 @@ public class Level : MonoBehaviour
     private struct Snapshot
     {
         public Player.State player;
-        public InkColor?[] paint;
         public bool exhaustedOnLastTarget;
     }
 
@@ -32,21 +34,44 @@ public class Level : MonoBehaviour
     {
         if (visualConfig == null)
             throw new System.InvalidOperationException($"{name} 未绑定 Visual Config。");
-        Actor = GetComponentInChildren<Player>();
+        if (cells != null)
+            throw new System.InvalidOperationException($"{name} 已初始化，重开请调用 Restart。");
+        Player[] players = GetComponentsInChildren<Player>();
+        if (players.Length != 1)
+            throw new System.InvalidOperationException($"{name} 需要唯一的 Player，实际有 {players.Length} 个。");
+        Actor = players[0];
         cells = GetComponentsInChildren<Cell>();
+        // 先检查整盘，再生成道具，避免配置错误时留下半初始化的表现。
         foreach (Cell cell in cells)
         {
-            if (cell.IsStart && cell.IsWall)
-                throw new System.InvalidOperationException($"{name} 的 {cell.name} 配置错误：墙体不能作为起点。");
+            if (board.TryGetValue(cell.Position, out Cell other))
+                throw new System.InvalidOperationException($"{name} 的 {cell.name} 与 {other.name} 坐标重复：{cell.Position}。");
             board.Add(cell.Position, cell);
-            cell.Initialize(visualConfig);
-            if (cell.Target != InkColor.None) targets.Add(cell);
-            if (cell.IsStart) start = cell;
+            if (cell.IsStart)
+            {
+                if (cell.Type != CellType.Normal)
+                    throw new System.InvalidOperationException($"{name} 的起点 {cell.name} 不能是 {cell.Type}。");
+                if (start != null)
+                    throw new System.InvalidOperationException($"{name} 的 {start.name} 和 {cell.name} 重复标为起点。");
+                start = cell;
+            }
+            if (cell.Type == CellType.Target)
+            {
+                if (cell.Target != InkColor.Orange && cell.Target != InkColor.Purple && cell.Target != InkColor.Green)
+                    throw new System.InvalidOperationException($"{name} 的 {cell.name} 目标颜色无效：{cell.Target}。");
+                targets.Add(cell);
+            }
+            if (cell.Type == CellType.Ink && (cell.Amount <= 0 ||
+                (cell.Ink != InkColor.Red && cell.Ink != InkColor.Yellow && cell.Ink != InkColor.Blue)))
+                throw new System.InvalidOperationException($"{name} 的 {cell.name} 需要原色颜料和正数步数。");
             if (!cell.HasNPC) continue;
-            if (npcCell != null || cell.IsStart || cell.Target != InkColor.None)
-                throw new System.InvalidOperationException($"{name} 的 {cell.name} 配置错误：每关最多一个 NPC，且不能占用起点或目标格。");
+            if (npcCell != null)
+                throw new System.InvalidOperationException($"{name} 的 {npcCell.name} 和 {cell.name} 重复配置 NPC。");
             npcCell = cell;
         }
+        if (start == null || targets.Count == 0)
+            throw new System.InvalidOperationException($"{name} 缺少{(start == null ? "起点" : "有效目标格")}。");
+        foreach (Cell cell in cells) cell.Initialize(visualConfig);
         Restart();
     }
 
@@ -65,13 +90,10 @@ public class Level : MonoBehaviour
         Vector2Int position = Actor.Current.cell.Position + direction;
         if (!board.TryGetValue(position, out Cell next) || next.IsBlocked || next.Paint.HasValue) return false;
 
-        // 只记录有效移动。每格的颜色同时决定是否走过、是否完成目标。
-        var paint = new InkColor?[cells.Length];
-        for (int i = 0; i < cells.Length; i++) paint[i] = cells[i].Paint;
+        // 有效移动只会进入一个未走过的格子，撤回时清除该格即可。
         history.Push(new Snapshot
         {
             player = Actor.Current,
-            paint = paint,
             exhaustedOnLastTarget = exhaustedOnLastTarget
         });
         Actor.Enter(next, direction);
@@ -86,7 +108,7 @@ public class Level : MonoBehaviour
     {
         if (!CanUndo) return false;
         Snapshot previous = history.Pop();
-        for (int i = 0; i < cells.Length; i++) cells[i].SetPaint(previous.paint[i]);
+        Actor.Current.cell.SetPaint(null);
         Actor.Restore(previous.player);
         exhaustedOnLastTarget = previous.exhaustedOnLastTarget;
         Won = CheckWin();

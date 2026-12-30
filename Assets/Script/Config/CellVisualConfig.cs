@@ -106,18 +106,22 @@ public class CellVisualConfig : ScriptableObject
     {
         InkGround ground = bucket == InkColor.Red ? redGround :
             bucket == InkColor.Yellow ? yellowGround : blueGround;
-        // 去掉桶色后仅匹配单一原色，其余情况使用桶的纯色图。
+        // 去掉桶色后只匹配单一原色，缺少对应方向的过渡图时保留纯色地面。
         InkColor source = paint & ~bucket;
-        foreach (var entry in ground.transitions)
+        if (ground?.transitions != null && (source == InkColor.Red || source == InkColor.Yellow || source == InkColor.Blue))
         {
-            if (entry.source != source) continue;
-            if (direction.x > 0) return entry.fromLeft;
-            if (direction.x < 0) return entry.fromRight;
-            // 行号向下递增。
-            if (direction.y > 0) return entry.fromTop;
-            if (direction.y < 0) return entry.fromBottom;
+            foreach (var entry in ground.transitions)
+            {
+                if (entry == null || entry.source != source) continue;
+                Sprite sprite = direction.x > 0 ? entry.fromLeft : direction.x < 0 ? entry.fromRight :
+                    direction.y > 0 ? entry.fromTop : direction.y < 0 ? entry.fromBottom : null;
+                if (sprite != null) return sprite;
+                break;
+            }
         }
-        return ground.solid;
+        if (ground?.solid == null)
+            Debug.LogWarning($"{name} 缺少 {bucket} 桶的可用地面图，请检查纯色和来向素材。", this);
+        return ground?.solid;
     }
 
     public VisualData GetTarget(InkColor color)
