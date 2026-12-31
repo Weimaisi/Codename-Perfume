@@ -1,0 +1,20 @@
+.row { flex-direction: row; }
+.expand { flex-grow: 1; flex-basis: 0; min-width: 0; min-height: 0; }
+.header, .footer { padding: 8px 10px; background-color: rgba(90, 110, 124, 0.12); }
+Label { white-space: normal; }
+#kind { width: 96px; }
+#path, #scope, #notice, #status { margin: 3px 4px; }
+#path { -unity-font-style: bold; }
+#scope, .footer > Label { opacity: 0.85; }
+#nav { width: 106px; padding: 8px 4px; background-color: rgba(80, 90, 110, 0.08); }
+Button { min-height: 24px; }
+#nav Button { height: 32px; margin-bottom: 4px; }
+#nav .selected, #save:enabled { background-color: rgb(38, 104, 119); color: white; }
+#fields { padding: 6px 12px; }
+Foldout { margin-top: 5px; margin-bottom: 4px; }
+Foldout > Toggle { min-height: 24px; -unity-font-style: bold; }
+.line { flex-direction: row; align-items: center; min-height: 26px; }
+.caption { width: 124px; -unity-text-align: middle-left; }
+.unit { width: 66px; padding-left: 4px; }
+.warning { background-color: rgba(225, 143, 37, 0.22); padding: 5px; }
+.order { padding-left: 8px; -unity-text-align: middle-left; }

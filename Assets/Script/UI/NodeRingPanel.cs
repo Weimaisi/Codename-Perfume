@@ -4,19 +4,13 @@ using UnityEngine.UI;
 
 public class NodeRingPanel : MonoBehaviour
 {
+    [SerializeField, Tooltip("共享布局")] private GameplayLayoutConfig layoutConfig;
+
     [SerializeField] private Image ring;
     [SerializeField] private NodeRingItem nodeTemplate;
     [SerializeField] private NodeRingVisualConfig visualConfig;
 
-    [Header("节点环布局")]
-    [SerializeField, Tooltip("原正交相机坐标下相对画面中心的位置")]
-    private Vector2 referencePosition = new Vector2(2.89f, -2.2632f);
-    [SerializeField, Min(0.01f)] private float referenceScale = 0.6123589f;
-    [SerializeField, Min(0f), Tooltip("环的描边宽度，节点中心位于描边中线")]
-    private float strokeWidth = 11f;
-    [SerializeField, Range(0f, 90f)] private float angleStep = 41f;
-
-    internal bool HasReferences => ring != null && visualConfig != null && nodeTemplate != null && nodeTemplate.HasImages;
+    internal bool HasReferences => layoutConfig != null && ring != null && visualConfig != null && nodeTemplate != null && nodeTemplate.HasReferences;
 
     private Level boundLevel;
     private readonly List<Cell> orderedTargets = new List<Cell>();
@@ -26,12 +20,12 @@ public class NodeRingPanel : MonoBehaviour
 
     private void OnRectTransformDimensionsChange()
     {
-        if (!(transform.parent is RectTransform hud) || hud.rect.height <= 0f) return;
+        if (layoutConfig == null || !(transform.parent is RectTransform hud) || hud.rect.height <= 0f) return;
         // 原场景正交相机可视高度为 10，按 HUD 高度保持环与少女的相对构图。
         float units = hud.rect.height / 10f;
         var panel = (RectTransform)transform;
-        panel.anchoredPosition = referencePosition * units;
-        panel.localScale = Vector3.one * (referenceScale * units / 100f);
+        panel.anchoredPosition = layoutConfig.nodeRing.referencePosition * units;
+        panel.localScale = Vector3.one * (layoutConfig.nodeRing.referenceScale * units / 100f);
     }
 
     internal void Refresh(Level level)
@@ -68,10 +62,10 @@ public class NodeRingPanel : MonoBehaviour
         // 限制总角度以保持在左半环。
         Vector2 size = ring.rectTransform.rect.size;
         float diameter = Mathf.Min(size.x, size.y);
-        if (strokeWidth >= diameter)
+        if (layoutConfig.nodeRing.strokeWidth >= diameter)
             Debug.LogWarning($"{name} 的描边宽度应小于环的短边，已限制节点半径。", this);
-        Vector2 radius = (size - Vector2.one * Mathf.Min(strokeWidth, diameter)) * 0.5f;
-        float step = count > 1 ? Mathf.Min(angleStep, 180f / (count - 1)) : 0f;
+        Vector2 radius = (size - Vector2.one * Mathf.Min(layoutConfig.nodeRing.strokeWidth, diameter)) * 0.5f;
+        float step = count > 1 ? Mathf.Min(layoutConfig.nodeRing.angleStep, 180f / (count - 1)) : 0f;
         for (int i = 0; i < nodes.Count; i++)
         {
             var style = i < count ? visualConfig.GetStyle(orderedTargets[i].Target) : null;

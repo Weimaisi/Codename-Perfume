@@ -30,7 +30,7 @@ public class Level : MonoBehaviour
         public bool exhaustedOnLastTarget;
     }
 
-    public void Initialize()
+    public void Initialize(GameplayAnimationConfig.Growth growthSettings, GameplayEffectConfig.Cell cellEffects)
     {
         if (visualConfig == null)
             throw new System.InvalidOperationException($"{name} 未绑定 Visual Config。");
@@ -71,7 +71,7 @@ public class Level : MonoBehaviour
         }
         if (start == null || targets.Count == 0)
             throw new System.InvalidOperationException($"{name} 缺少{(start == null ? "起点" : "有效目标格")}。");
-        foreach (Cell cell in cells) cell.Initialize(visualConfig);
+        foreach (Cell cell in cells) cell.Initialize(visualConfig, growthSettings, cellEffects);
         Restart();
     }
 

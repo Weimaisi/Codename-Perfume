@@ -2,6 +2,10 @@ using UnityEngine;
 
 public class GameManager : MonoBehaviour
 {
+    [SerializeField, Tooltip("共享布局")] private GameplayLayoutConfig layoutConfig;
+    [SerializeField, Tooltip("共享动画时长与倍率")] private GameplayAnimationConfig animationConfig;
+    [SerializeField, Tooltip("共享视觉效果")] private GameplayEffectConfig effectConfig;
+
     [SerializeField] private Level tutorial;
     [SerializeField, Tooltip("按章节顺序添加已开放的章节，最多五章。")]
     private ChapterConfig[] chapters;
@@ -9,9 +13,6 @@ public class GameManager : MonoBehaviour
     [Header("棋盘自适应")]
     [SerializeField, Tooltip("用于约束棋盘布局的 UI 区域")]
     private RectTransform boardArea;
-    [SerializeField, Min(0.01f)] private float maxScale = 0.75f;
-    [SerializeField, Min(0f), Tooltip("棋盘四边的留白，单位为世界单位")]
-    private float padding = 0.15f;
 
     private Camera boardCamera;
     private readonly Vector3[] corners = new Vector3[4];
@@ -32,6 +33,14 @@ public class GameManager : MonoBehaviour
 
     private void Start()
     {
+        string missing = layoutConfig == null ? "GameplayLayout" :
+            animationConfig == null ? "GameplayAnimation" : effectConfig == null ? "GameplayEffect" : null;
+        if (missing != null)
+        {
+            Debug.LogError($"{name} 缺少 {missing}。", this);
+            enabled = false;
+            return;
+        }
         if (tutorial == null || chapters == null || chapters.Length == 0 || chapters.Length > completed.Length ||
             System.Array.Exists(chapters, chapter => chapter == null || !chapter.HasValidLevels))
         {
@@ -41,7 +50,7 @@ public class GameManager : MonoBehaviour
         }
         string error = ui == null || ui.Settlement == null
             ? "请绑定 GameUIManager 和结算面板。"
-            : ui.Settlement.ConfigurationError(chapters.Length);
+            : ui.InkConfigurationError() ?? ui.Settlement.ConfigurationError(chapters.Length);
         if (error != null)
         {
             Debug.LogError(error, this);
@@ -72,7 +81,7 @@ public class GameManager : MonoBehaviour
         PrepareBoard();
         try
         {
-            Current.Initialize();
+            Current.Initialize(animationConfig.growth, effectConfig.cell);
         }
         catch (System.InvalidOperationException error)
         {
@@ -122,6 +131,8 @@ public class GameManager : MonoBehaviour
         Vector2 min = boardCamera.ScreenToWorldPoint(corners[0]);
         Vector2 max = boardCamera.ScreenToWorldPoint(corners[2]);
         Rect area = Rect.MinMaxRect(min.x, min.y, max.x, max.y);
+        float padding = layoutConfig.board.padding;
+        float maxScale = layoutConfig.board.maxScale;
         if (area.width <= 2f * padding || area.height <= 2f * padding)
         {
             if (!warnedAboutSize)

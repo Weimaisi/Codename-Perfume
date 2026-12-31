@@ -1,0 +1,23 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:VisualElement class="header">
+        <ui:VisualElement class="row">
+            <ui:DropdownField name="kind" tooltip="资源类型" />
+            <ui:DropdownField name="asset" class="expand" tooltip="选择编辑目标，不改变游戏绑定" />
+            <ui:Button name="locate" text="定位配置" />
+        </ui:VisualElement>
+        <ui:Label name="path" />
+        <ui:Label name="scope" />
+        <ui:Label name="notice" class="warning" />
+    </ui:VisualElement>
+    <ui:VisualElement class="row expand">
+        <ui:VisualElement name="nav" />
+        <ui:ScrollView name="fields" class="expand" />
+    </ui:VisualElement>
+    <ui:VisualElement class="footer">
+        <ui:Label text="修改直接作用于配置，关闭窗口不会放弃修改。撤销与重做使用 Unity 全局记录。" />
+        <ui:VisualElement class="row">
+            <ui:Label name="status" class="expand" />
+            <ui:Button name="save" text="保存当前资产" tooltip="仅保存当前配置，包括 Inspector 中的修改。Unity 的其他保存操作也可能写入磁盘。" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

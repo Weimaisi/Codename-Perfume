@@ -10237,11 +10237,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2bf13e4107f40cf4db331cf7b0b4c4a1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  animationConfig: {fileID: 11400000, guid: d5a34e52c3d55744580f867777e0d6b8, type: 2}
   inkPanel: {fileID: 2033644738}
   redBar: {fileID: 1834546792}
   yellowBar: {fileID: 275369343}
   blueBar: {fileID: 1000087289}
-  rowMoveDuration: 0.18
   nodeRingPanel: {fileID: 951645294}
   completePanel: {fileID: 8320813904867129342}
 --- !u!4 &736722284
@@ -10572,13 +10572,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 55ae69ef2f8a6ad4da60e78547ffdee9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  layoutConfig: {fileID: 11400000, guid: b12d24e168dc7ed46b7d281b9022d08e, type: 2}
+  animationConfig: {fileID: 11400000, guid: d5a34e52c3d55744580f867777e0d6b8, type: 2}
+  effectConfig: {fileID: 11400000, guid: cbde365e248716c4f83bd3e1c488fc5f, type: 2}
   tutorial: {fileID: 12, guid: af79cb7fc04f2ed47b60149b75e09df9, type: 3}
   chapters:
   - {fileID: 11400000, guid: 1c4c61abff684944db95564e780970eb, type: 2}
   ui: {fileID: 736722283}
   boardArea: {fileID: 1004629491}
-  maxScale: 1
-  padding: 0.15
 --- !u!4 &2073878164
 Transform:
   m_ObjectHideFlags: 0

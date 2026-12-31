@@ -13,13 +13,14 @@ public class CellVisual : MonoBehaviour
     [SerializeField] private Transform effectRoot;
 
     private CellVisualConfig config;
+    private GameplayAnimationConfig.Growth growthSettings;
+    private GameplayEffectConfig.Cell cellEffects;
     private bool hasItem;
     private bool pickup;
     private bool canGrow;
     private bool isCorner;
     private InkColor bucket;
     private GameObject markerEffect;
-    private GameObject growthInstance;
     private GameObject paintEffect;
     private GameObject interactionEffect;
     private Coroutine animationRoutine;
@@ -27,11 +28,14 @@ public class CellVisual : MonoBehaviour
     private InkColor? displayed;
 
     internal void Initialize(CellVisualConfig chapter, CellType type, GroundType shape,
-        InkColor ink, InkColor target, GameObject customNPC)
+        InkColor ink, InkColor target,
+        GameplayAnimationConfig.Growth growthSettings, GameplayEffectConfig.Cell cellEffects)
     {
         if (ground == null || growth == null || itemVisual == null || effectRoot == null)
             throw new System.InvalidOperationException($"{name} 缺少 Ground、Growth、ItemVisual 或 EffectRoot 引用。");
         config = chapter;
+        this.growthSettings = growthSettings;
+        this.cellEffects = cellEffects;
         bucket = ink;
         // 桶的方向图已按来源绘制，圆角翻转会颠倒来色方向。
         if (type == CellType.Ink) shape = GroundType.Normal;
@@ -43,20 +47,19 @@ public class CellVisual : MonoBehaviour
         effectRoot.gameObject.SetActive(true);
 
         pickup = type == CellType.Ink || type == CellType.Puzzle;
-        // 拼图拾取后按普通格生长，颜料桶只保留地面表现。
+        // 提示物拾取后按普通格生长，颜料桶只保留地面表现。
         canGrow = type == CellType.Normal || type == CellType.Puzzle;
         switch (type)
         {
             case CellType.Ink: Bind(config.GetInk(ink)); break;
             case CellType.Target: Bind(config.GetTarget(target)); break;
             case CellType.Puzzle: Bind(config.puzzle); break;
-            case CellType.NPC: Bind(config.npc, customNPC); break;
+            case CellType.NPC: Bind(config.npc); break;
             case CellType.Wall: Bind(config.wall); break;
         }
     }
 
-    // 固定道具只创建一次，撤回时直接恢复挂点。
-    private void Bind(CellVisualConfig.VisualData data, GameObject custom = null)
+    private void Bind(CellVisualConfig.VisualData data)
     {
         hasItem = true;
         markerEffect = data?.effect;
@@ -68,10 +71,8 @@ public class CellVisual : MonoBehaviour
             item.localPosition += (Vector3)data.offset;
         }
 
-        GameObject prefab = custom != null ? custom : data?.prefab;
-        itemVisual.sprite = prefab == null ? data?.sprite : null;
+        itemVisual.sprite = data?.sprite;
         itemVisual.enabled = itemVisual.sprite != null;
-        if (prefab != null) Instantiate(prefab, item, false);
     }
 
     internal void Refresh(InkColor? paint, bool firstVisit, bool completed, Vector2Int direction)
@@ -88,38 +89,25 @@ public class CellVisual : MonoBehaviour
                 ? config.GetInkGround(bucket, paint.Value, direction)
                 : isCorner ? data?.cornerGround ?? data?.ground : data?.ground;
             ground.enabled = ground.sprite != null;
-            SetGrowth(canGrow ? data : null);
+            growth.sprite = canGrow ? data?.growth : null;
+            growth.enabled = growth.sprite != null;
             if (firstVisit)
             {
                 paintEffect = PlayEffect(data?.paintEffect);
                 if (pickup || completed) interactionEffect = PlayEffect(markerEffect, completed);
-                if ((growth.enabled || growthInstance != null) && config.growthDuration > 0 && isActiveAndEnabled)
+                if (growth.enabled && growthSettings.growthDuration > 0 && isActiveAndEnabled)
                     animationRoutine = StartCoroutine(AnimateGrowth());
             }
         }
     }
 
-    private void SetGrowth(CellVisualConfig.PaintData data)
-    {
-        if (growthInstance != null)
-        {
-            growthInstance.SetActive(false);
-            Destroy(growthInstance);
-            growthInstance = null;
-        }
-        growth.sprite = data?.growthPrefab == null ? data?.growth : null;
-        growth.enabled = growth.sprite != null;
-        if (data?.growthPrefab != null)
-            growthInstance = Instantiate(data.growthPrefab, growth.transform, false);
-    }
-
     private IEnumerator AnimateGrowth()
     {
-        float duration = config.growthDuration;
+        float duration = growthSettings.growthDuration;
         for (float elapsed = 0; elapsed < duration; elapsed += Time.deltaTime)
         {
             float t = elapsed / duration;
-            growth.transform.localScale = originalScale * config.growthCurve.Evaluate(t);
+            growth.transform.localScale = originalScale * growthSettings.growthCurve.Evaluate(t);
             yield return null;
         }
         growth.transform.localScale = originalScale;
@@ -155,7 +143,7 @@ public class CellVisual : MonoBehaviour
                 }
             }
         }
-        Destroy(instance, config.effectLifetime);
+        Destroy(instance, cellEffects.effectLifetime);
         return instance;
     }
 

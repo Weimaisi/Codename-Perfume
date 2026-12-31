@@ -4,16 +4,12 @@ using UnityEngine.UI;
 [DisallowMultipleComponent]
 public class NodeRingItem : MonoBehaviour
 {
+    [SerializeField, Tooltip("共享动画时长与倍率")] private GameplayAnimationConfig animationConfig;
+
     [SerializeField] private Image icon;
     [SerializeField] private Image rotateFrame;
 
-    internal bool HasImages => icon != null && rotateFrame != null;
-
-    [Header("动画设置")]
-    [SerializeField, Min(0.01f)] private float entranceDuration = 0.65f;
-    [UnityEngine.Serialization.FormerlySerializedAs("frameRotateDuration")]
-    [SerializeField, Min(0.01f)] private float lightDuration = 0.45f;
-    [SerializeField, Min(1f)] private float punchScale = 1.3f;
+    internal bool HasReferences => animationConfig != null && icon != null && rotateFrame != null;
 
     // 沿用原动画的相对节奏，调时长时错峰、回弹和外框同步缩放。
     private const float EntranceStagger = 0.12f / 0.65f;
@@ -37,7 +33,7 @@ public class NodeRingItem : MonoBehaviour
         icon.sprite = style.dark;
         radius = ringRadius;
         endAngle = angle;
-        entranceTime = -sequence * entranceDuration * EntranceStagger;
+        entranceTime = -sequence * animationConfig.nodeRing.entranceDuration * EntranceStagger;
         // 素材已经是菱形，按节点直径统一不同颜色的外框尺寸。
         frame.sizeDelta = Vector2.one * Mathf.Min(root.rect.width, root.rect.height);
         ResetLight();
@@ -80,12 +76,12 @@ public class NodeRingItem : MonoBehaviour
     private void Update()
     {
         // 出场与点亮分别计时，移动、撤回都不会重播出场。
-        if (entranceTime < entranceDuration)
+        if (entranceTime < animationConfig.nodeRing.entranceDuration)
         {
             entranceTime += Time.deltaTime;
             if (entranceTime > 0f)
             {
-                float remaining = 1f - Mathf.Clamp01(entranceTime / entranceDuration);
+                float remaining = 1f - Mathf.Clamp01(entranceTime / animationConfig.nodeRing.entranceDuration);
                 float eased = 1f - remaining * remaining * remaining;
                 root.anchoredPosition = Position(radius, endAngle * eased);
             }
@@ -94,11 +90,11 @@ public class NodeRingItem : MonoBehaviour
         if (completed)
         {
             lightTime += Time.deltaTime;
-            float t = lightTime / lightDuration;
+            float t = lightTime / animationConfig.nodeRing.lightDuration;
             float punch = t < PunchPeak
                 ? Mathf.SmoothStep(0f, 1f, t / PunchPeak)
                 : Mathf.SmoothStep(1f, 0f, (t - PunchPeak) / (PunchEnd - PunchPeak));
-            root.localScale = Vector3.one * Mathf.Lerp(1f, punchScale, punch);
+            root.localScale = Vector3.one * Mathf.Lerp(1f, animationConfig.nodeRing.punchScale, punch);
             frame.localScale = Vector3.one * Mathf.SmoothStep(0f, 1f, t / FrameScaleEnd);
             // 直接插值角度，避免四元数在 0° 与 360° 之间取最短路径。
             frame.localRotation = t < 1f
@@ -107,6 +103,6 @@ public class NodeRingItem : MonoBehaviour
             if (t < 1f) return;
         }
 
-        if (entranceTime >= entranceDuration) enabled = false;
+        if (entranceTime >= animationConfig.nodeRing.entranceDuration) enabled = false;
     }
 }

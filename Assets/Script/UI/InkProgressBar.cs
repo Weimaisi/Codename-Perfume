@@ -11,6 +11,9 @@ using UnityEditor;
 #endif
 public class InkProgressBar : MonoBehaviour
 {
+    [SerializeField, Tooltip("共享布局")] private GameplayLayoutConfig layoutConfig;
+    [SerializeField, Tooltip("共享动画时长与倍率")] private GameplayAnimationConfig animationConfig;
+
     [SerializeField] private RectTransform bar;
     [SerializeField] private RectTransform frame;
     [SerializeField] private RectTransform fillMask;
@@ -19,21 +22,6 @@ public class InkProgressBar : MonoBehaviour
     [SerializeField] private RectTransform divider;
     [SerializeField] private RectTransform icon;
     [SerializeField] private TextMeshProUGUI stepText;
-
-    [Header("槽内宽度（不含边框）")]
-    [SerializeField, Min(1)] private float stepWidth = 20f;
-    [SerializeField, Min(1)] private float minWidth = 100f;
-    [SerializeField, Min(1)] private float maxWidth = 360f;
-    [Header("左右留白（包含右侧图标装饰）")]
-    [SerializeField, Min(0)] private float leftPadding = 6f;
-    [SerializeField, Min(0)] private float rightPadding = 125f;
-    [Header("填充动画")]
-    [SerializeField, Min(0f), Tooltip("消耗和撤回的过渡秒数，设为 0 立即更新")]
-    private float transitionDuration = 0.15f;
-    [Header("步数文字动画")]
-    [SerializeField, Min(0f), Tooltip("数字放大再回落的总秒数，设为 0 关闭")]
-    private float pulseDuration = 0.16f;
-    [SerializeField, Min(1f)] private float pulseScale = 1.15f;
 
 #if UNITY_EDITOR
     [Header("编辑器预览（仅编辑模式）")]
@@ -56,7 +44,6 @@ public class InkProgressBar : MonoBehaviour
 
     private void OnValidate()
     {
-        maxWidth = Mathf.Max(minWidth, maxWidth);
         previewTotal = Mathf.Clamp(previewTotal, 1, 100);
         previewCurrent = Mathf.Clamp(previewCurrent, 0, previewTotal);
         // Inspector 序列化期间不能创建或销毁对象，交给编辑模式的下一帧处理。
@@ -87,7 +74,14 @@ public class InkProgressBar : MonoBehaviour
     private void RebuildPreview()
     {
         ClearPreview();
-        if (!enablePreview || bar == null || frame == null ||
+        if (!enablePreview) return;
+        string error = ConfigurationError();
+        if (error != null)
+        {
+            Debug.LogError(error, this);
+            return;
+        }
+        if (bar == null || frame == null ||
             dividers == null || divider == null || icon == null) return;
 
         // 只在临时副本上运行真实布局，避免改写场景的锚点、图标位置和分割线模板。
@@ -158,6 +152,13 @@ public class InkProgressBar : MonoBehaviour
         StopPulse();
     }
 
+    internal string ConfigurationError()
+    {
+        if (layoutConfig == null) return $"{name} 缺少 GameplayLayout。";
+        if (animationConfig == null) return $"{name} 缺少 GameplayAnimation。";
+        return null;
+    }
+
     public void Refresh(int currentSteps, int totalSteps)
     {
         if (bar == null || frame == null || fill == null || dividers == null || divider == null)
@@ -200,26 +201,28 @@ public class InkProgressBar : MonoBehaviour
             StartPulse();
     }
 
+    private GameplayAnimationConfig.Ink Timing => animationConfig.ink;
+
     private void StartPulse()
     {
-        if (stepText == null || pulseDuration <= 0f || pulseScale <= 1f) return;
+        if (stepText == null || Timing.pulseDuration <= 0f || Timing.pulseScale <= 1f) return;
         // 连续输入时复用最初的缩放基准，避免文字越变越大。
         if (!pulsing) textBaseScale = stepText.rectTransform.localScale;
         // 利用正弦曲线的对称性，从当前大小继续放大，不跳回初始尺寸。
-        pulseElapsed = pulsing ? Mathf.Max(0f, Mathf.Min(pulseElapsed, pulseDuration - pulseElapsed)) : 0f;
+        pulseElapsed = pulsing ? Mathf.Max(0f, Mathf.Min(pulseElapsed, Timing.pulseDuration - pulseElapsed)) : 0f;
         pulsing = true;
     }
 
     private void AdvancePulse(float deltaTime)
     {
         pulseElapsed += deltaTime;
-        if (stepText == null || pulseElapsed >= pulseDuration)
+        if (stepText == null || pulseElapsed >= Timing.pulseDuration)
         {
             StopPulse();
             return;
         }
-        float weight = Mathf.Sin(Mathf.PI * pulseElapsed / pulseDuration);
-        stepText.rectTransform.localScale = textBaseScale * Mathf.Lerp(1f, pulseScale, weight);
+        float weight = Mathf.Sin(Mathf.PI * pulseElapsed / Timing.pulseDuration);
+        stepText.rectTransform.localScale = textBaseScale * Mathf.Lerp(1f, Timing.pulseScale, weight);
     }
 
     private void StopPulse()
@@ -230,7 +233,7 @@ public class InkProgressBar : MonoBehaviour
 
     private void SetTarget(float ratio, bool animate)
     {
-        if (animate && transitionDuration > 0f && shownRatio != ratio)
+        if (animate && Timing.transitionDuration > 0f && shownRatio != ratio)
         {
             if (animating && targetRatio == ratio) return;
             // 快速连走或反向撤回时，从屏幕上正在显示的进度接续。
@@ -256,8 +259,8 @@ public class InkProgressBar : MonoBehaviour
     private void AdvanceFill(float deltaTime)
     {
         elapsed += deltaTime;
-        animating = elapsed < transitionDuration;
-        ApplyFill(animating ? Mathf.SmoothStep(startRatio, targetRatio, elapsed / transitionDuration) : targetRatio);
+        animating = elapsed < Timing.transitionDuration;
+        ApplyFill(animating ? Mathf.SmoothStep(startRatio, targetRatio, elapsed / Timing.transitionDuration) : targetRatio);
     }
 
     private void ApplyFill(float ratio)
@@ -282,8 +285,9 @@ public class InkProgressBar : MonoBehaviour
     {
         if (lines.Count == 0) lines.Add(divider);
 
-        width = Mathf.Clamp(stepWidth * totalSteps, minWidth, Mathf.Max(minWidth, maxWidth));
-        float outerWidth = leftPadding + width + rightPadding;
+        var settings = layoutConfig.ink;
+        width = Mathf.Clamp(settings.stepWidth * totalSteps, settings.minWidth, Mathf.Max(settings.minWidth, settings.maxWidth));
+        float outerWidth = settings.leftPadding + width + settings.rightPadding;
 
         // 按实际步数居中，图标和数字是同级节点，需跟随边框右端一起移动。
         float right = outerWidth * 0.5f;
@@ -298,15 +302,15 @@ public class InkProgressBar : MonoBehaviour
         // 边框自带底色，铺在填充和分割线下方。纵向尺寸交给设计稿控制。
         frame.SetAsFirstSibling();
         StretchHorizontal(frame, 0, 0);
-        StretchHorizontal(dividers, leftPadding, rightPadding);
+        StretchHorizontal(dividers, settings.leftPadding, settings.rightPadding);
         if (fillMask != null)
         {
-            AlignRight(fillMask, rightPadding);
+            AlignRight(fillMask, settings.rightPadding);
             Image image = fill.GetComponent<Image>();
             if (image != null && image.sprite != null)
                 roundEndWidth = image.sprite.border.x / (image.pixelsPerUnit * image.pixelsPerUnitMultiplier);
         }
-        AlignRight(fill, fillMask != null ? 0f : rightPadding);
+        AlignRight(fill, fillMask != null ? 0f : settings.rightPadding);
 
         while (lines.Count < totalSteps - 1)
             lines.Add(Instantiate(divider, dividers, false));

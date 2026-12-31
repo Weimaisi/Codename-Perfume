@@ -4,6 +4,9 @@ using UnityEngine.UI;
 
 public sealed class CompletePanel : MonoBehaviour
 {
+    [SerializeField, Tooltip("共享动画时长与倍率")] private GameplayAnimationConfig animationConfig;
+    [SerializeField, Tooltip("共享视觉效果")] private GameplayEffectConfig effectConfig;
+
     [Header("组件引用")]
     [SerializeField] private GameObject content;
     [SerializeField] private CanvasGroup backdrop;
@@ -22,25 +25,6 @@ public sealed class CompletePanel : MonoBehaviour
     [SerializeField] private GameObject rewardGroup;
     [SerializeField] private Image rewardIcon;
     [SerializeField] private Image rewardName;
-
-    [Header("背景效果")]
-    [SerializeField, Range(0f, 3f), Tooltip("模糊强度，0 显示清晰原图，1 为默认效果")]
-    private float blurStrength = 1f;
-    [SerializeField, Range(0f, 1f), Tooltip("背景暗度，0 不压暗，1 为纯黑")]
-    private float darkness = 0.45f;
-
-    [Header("结算入场（秒）")]
-    [SerializeField, Min(0f)] private float winDelay = 0.8f;
-    [SerializeField, Min(0.01f)] private float fadeDuration = 0.3f;
-    [SerializeField, Min(0f), Tooltip("从背景开始淡入到显示结算内容的间隔")]
-    private float contentDelay = 0.2f;
-
-    [Header("章节进度动画")]
-    [SerializeField, Min(0f), Tooltip("相对入场动画起点的秒数")]
-    private float progressStart = 3f;
-    [SerializeField, Min(0.01f)] private float riseDuration = 0.1f;
-    [SerializeField, Min(0.01f)] private float fallDuration = 0.15f;
-    [SerializeField, Min(1f)] private float peakScale = 1.5f;
 
     private const int Downsample = 4;
     private const int BlurPasses = 3;
@@ -63,6 +47,8 @@ public sealed class CompletePanel : MonoBehaviour
     // 结算面板可能初始隐藏，关卡开始前也要检查，避免通关锁定后才发现缺少按钮。
     internal string ConfigurationError(int chapterCount)
     {
+        if (animationConfig == null) return $"{name} 缺少 GameplayAnimation。";
+        if (effectConfig == null) return $"{name} 缺少 GameplayEffect。";
         if (!enabled || content == null || GetComponentInParent<Canvas>(true) == null)
             return "请检查结算面板是否启用，以及 Content 和父 Canvas。";
         if (backdrop == null || blurImage == null || darkMask == null || blurShader == null)
@@ -145,7 +131,8 @@ public sealed class CompletePanel : MonoBehaviour
 
     private IEnumerator Show()
     {
-        float showAt = Time.unscaledTime + winDelay;
+        var timing = animationConfig.complete;
+        float showAt = Time.unscaledTime + timing.winDelay;
         while (!skipRequested && Time.unscaledTime < showAt)
             yield return null;
         // 等 Overlay HUD 绘制完成，截取不含结算内容的画面。
@@ -158,8 +145,8 @@ public sealed class CompletePanel : MonoBehaviour
         while (!skipRequested && (backdrop.alpha < 1f || !content.activeSelf))
         {
             float elapsed = Time.unscaledTime - start;
-            backdrop.alpha = Mathf.SmoothStep(0f, 1f, elapsed / fadeDuration);
-            if (!content.activeSelf && elapsed >= contentDelay) content.SetActive(true);
+            backdrop.alpha = Mathf.SmoothStep(0f, 1f, elapsed / timing.fadeDuration);
+            if (!content.activeSelf && elapsed >= timing.contentDelay) content.SetActive(true);
             yield return null;
         }
 
@@ -170,7 +157,7 @@ public sealed class CompletePanel : MonoBehaviour
             if (!checkedTiming && state.length > 0f)
             {
                 checkedTiming = true;
-                if (progressStart + riseDuration + fallDuration > state.length)
+                if (timing.progressStart + timing.riseDuration + timing.fallDuration > state.length)
                     Debug.LogWarning("章节进度动画超出入场时长，请缩短起始延迟或回弹时间。", this);
             }
             if (state.normalizedTime >= 1f) break;
@@ -203,14 +190,15 @@ public sealed class CompletePanel : MonoBehaviour
 
     private void UpdateProgress(float time)
     {
-        if (currentFill == null || time < progressStart || previousProgress == targetProgress) return;
-        float peak = progressStart + riseDuration;
-        float end = peak + fallDuration;
-        float progress = (time - progressStart) / (end - progressStart);
+        var timing = animationConfig.complete;
+        if (currentFill == null || time < timing.progressStart || previousProgress == targetProgress) return;
+        float peak = timing.progressStart + timing.riseDuration;
+        float end = peak + timing.fallDuration;
+        float progress = (time - timing.progressStart) / (end - timing.progressStart);
         currentFill.fillAmount = Mathf.SmoothStep(previousProgress, targetProgress, progress);
         float scale = time < peak
-            ? Mathf.SmoothStep(1f, peakScale, (time - progressStart) / (peak - progressStart))
-            : Mathf.SmoothStep(peakScale, 1f, (time - peak) / (end - peak));
+            ? Mathf.SmoothStep(1f, timing.peakScale, (time - timing.progressStart) / (peak - timing.progressStart))
+            : Mathf.SmoothStep(timing.peakScale, 1f, (time - peak) / (end - peak));
         currentFill.rectTransform.localScale = Vector3.one * scale;
     }
 
@@ -240,18 +228,19 @@ public sealed class CompletePanel : MonoBehaviour
 
     private void UpdateBackground()
     {
+        var effects = effectConfig.complete;
         Color color = darkMask.color;
-        if (color.a != darkness)
+        if (color.a != effects.darkness)
         {
-            color.a = darkness;
+            color.a = effects.darkness;
             darkMask.color = color;
         }
 
         // 始终从同一张原图重算，避免反复拖动时叠加模糊或截入结算面板。
-        if (blurImage.texture != null && appliedStrength == blurStrength) return;
-        appliedStrength = blurStrength;
+        if (blurImage.texture != null && appliedStrength == effects.blurStrength) return;
+        appliedStrength = effects.blurStrength;
         bool flip = SystemInfo.graphicsUVStartsAtTop;
-        if (blurStrength == 0f)
+        if (effects.blurStrength == 0f)
         {
             blurImage.uvRect = flip ? new Rect(0, 1, 1, -1) : new Rect(0, 0, 1, 1);
             blurImage.texture = snapshot;
@@ -280,7 +269,7 @@ public sealed class CompletePanel : MonoBehaviour
                 Graphics.Blit(snapshot, source);
             for (int i = 0; i < BlurPasses; i++)
             {
-                blurMaterial.SetFloat("_Offset", (i + 0.5f) * blurStrength);
+                blurMaterial.SetFloat("_Offset", (i + 0.5f) * effects.blurStrength);
                 var target = source == temp ? blurred : temp;
                 Graphics.Blit(source, target, blurMaterial);
                 source = target;

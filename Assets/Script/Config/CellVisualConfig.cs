@@ -9,7 +9,6 @@ public class CellVisualConfig : ScriptableObject
         public Sprite ground;
         public Sprite cornerGround;
         public Sprite growth;
-        public GameObject growthPrefab;
         public GameObject paintEffect;
     }
 
@@ -17,13 +16,11 @@ public class CellVisualConfig : ScriptableObject
     public class VisualData
     {
         public Sprite sprite;
-        [Tooltip("配置后优先使用 Prefab")]
-        public GameObject prefab;
         [Tooltip("拾取或达成目标时播放一次")]
         public GameObject effect;
-        [Min(0.01f), Tooltip("相对 ItemVisual 原始大小的缩放倍数，1 保持原大小")]
+        [Min(0.01f), Tooltip("调整图片大小")]
         public float scale = 1f;
-        [Tooltip("相对 ItemVisual 原始位置的局部偏移，X 向右，Y 向上")]
+        [Tooltip("移动图片的位置")]
         public Vector2 offset = Vector2.zero;
     }
 
@@ -66,15 +63,9 @@ public class CellVisualConfig : ScriptableObject
     public VisualData greenTarget;
 
     [Header("特殊地块")]
-    public VisualData puzzle;
+    [Tooltip("设置提示物的图片、拾取特效和位置")] public VisualData puzzle;
     public VisualData npc;
     public VisualData wall;
-
-    [Header("生长动效")]
-    [Min(0)] public float growthDuration = 0.18f;
-    public AnimationCurve growthCurve = AnimationCurve.EaseInOut(0, 0, 1, 1);
-    [Min(0.01f), Tooltip("一次性特效的最长保留秒数")]
-    public float effectLifetime = 3f;
 
     public PaintData GetPaint(InkColor color)
     {

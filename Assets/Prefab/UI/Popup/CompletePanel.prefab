@@ -1669,6 +1669,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a15d7c540b8a5a940bc693def0360e9c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  animationConfig: {fileID: 11400000, guid: d5a34e52c3d55744580f867777e0d6b8, type: 2}
+  effectConfig: {fileID: 11400000, guid: cbde365e248716c4f83bd3e1c488fc5f, type: 2}
   content: {fileID: 7373958029458298646}
   backdrop: {fileID: 8988071498336429198}
   blurImage: {fileID: 5975901085957257059}
@@ -1690,15 +1692,6 @@ MonoBehaviour:
   rewardGroup: {fileID: 6514950995577291991}
   rewardIcon: {fileID: 7338448947045798211}
   rewardName: {fileID: 865796137753350470}
-  blurStrength: 0.2
-  darkness: 0.45
-  winDelay: 0.8
-  fadeDuration: 0.3
-  contentDelay: 0.2
-  progressStart: 3
-  riseDuration: 0.1
-  fallDuration: 0.15
-  peakScale: 1.5
 --- !u!1 &6200560201230919832
 GameObject:
   m_ObjectHideFlags: 0

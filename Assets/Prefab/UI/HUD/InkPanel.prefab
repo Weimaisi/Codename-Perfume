@@ -1219,6 +1219,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d44f276dfc636444485c1b8217dec36b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  layoutConfig: {fileID: 11400000, guid: b12d24e168dc7ed46b7d281b9022d08e, type: 2}
+  animationConfig: {fileID: 11400000, guid: d5a34e52c3d55744580f867777e0d6b8, type: 2}
   bar: {fileID: 207114781711922646}
   frame: {fileID: 5126865724091076929}
   fillMask: {fileID: 1336226671507966243}
@@ -1227,14 +1229,6 @@ MonoBehaviour:
   divider: {fileID: 6075687370124781454}
   icon: {fileID: 5909438950642658645}
   stepText: {fileID: 1045590253318971012}
-  stepWidth: 20
-  minWidth: 50
-  maxWidth: 600
-  leftPadding: 6
-  rightPadding: 125
-  transitionDuration: 0.15
-  pulseDuration: 0.16
-  pulseScale: 1.15
   enablePreview: 1
   previewTotal: 34
   previewCurrent: 2
@@ -1289,6 +1283,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d44f276dfc636444485c1b8217dec36b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  layoutConfig: {fileID: 11400000, guid: b12d24e168dc7ed46b7d281b9022d08e, type: 2}
+  animationConfig: {fileID: 11400000, guid: d5a34e52c3d55744580f867777e0d6b8, type: 2}
   bar: {fileID: 3723835000730620993}
   frame: {fileID: 8139936853321046579}
   fillMask: {fileID: 1727003378007910323}
@@ -1297,14 +1293,6 @@ MonoBehaviour:
   divider: {fileID: 5586452319914890625}
   icon: {fileID: 2800904570789693642}
   stepText: {fileID: 1515979985122904331}
-  stepWidth: 20
-  minWidth: 50
-  maxWidth: 600
-  leftPadding: 6
-  rightPadding: 125
-  transitionDuration: 0.15
-  pulseDuration: 0.16
-  pulseScale: 1.15
   enablePreview: 1
   previewTotal: 10
   previewCurrent: 6
@@ -1831,6 +1819,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d44f276dfc636444485c1b8217dec36b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  layoutConfig: {fileID: 11400000, guid: b12d24e168dc7ed46b7d281b9022d08e, type: 2}
+  animationConfig: {fileID: 11400000, guid: d5a34e52c3d55744580f867777e0d6b8, type: 2}
   bar: {fileID: 5714338915345793587}
   frame: {fileID: 2789103658748779775}
   fillMask: {fileID: 6115563474582653943}
@@ -1839,14 +1829,6 @@ MonoBehaviour:
   divider: {fileID: 7135241815187749446}
   icon: {fileID: 6457321308800650236}
   stepText: {fileID: 2796747036933229605}
-  stepWidth: 20
-  minWidth: 50
-  maxWidth: 600
-  leftPadding: 6
-  rightPadding: 125
-  transitionDuration: 0.15
-  pulseDuration: 0.16
-  pulseScale: 1.15
   enablePreview: 1
   previewTotal: 12
   previewCurrent: 5

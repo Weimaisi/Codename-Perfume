@@ -36,9 +36,6 @@ public class Cell : MonoBehaviour
     [Header("仅 Target 使用")]
     [SerializeField, Tooltip("选择 Orange、Purple 或 Green")] private InkColor target;
 
-    [Header("仅 NPC 使用")]
-    [SerializeField, Tooltip("留空使用关卡的默认 NPC")] private GameObject customNPC;
-
     private CellVisual visual;
     public Vector2Int Position => new Vector2Int(column, row);
     public bool IsStart => isStart;
@@ -53,10 +50,11 @@ public class Cell : MonoBehaviour
     public InkColor? Paint { get; private set; }
     public bool Completed => Target != InkColor.None && Paint == Target;
 
-    internal void Initialize(CellVisualConfig config)
+    internal void Initialize(CellVisualConfig config,
+        GameplayAnimationConfig.Growth growthSettings, GameplayEffectConfig.Cell cellEffects)
     {
         visual = GetComponent<CellVisual>();
-        visual.Initialize(config, cellType, groundType, Ink, Target, customNPC);
+        visual.Initialize(config, cellType, groundType, Ink, Target, growthSettings, cellEffects);
     }
 
     public void SetPaint(InkColor? color) => SetPaint(color, default);

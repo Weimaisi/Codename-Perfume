@@ -2,13 +2,13 @@ using UnityEngine;
 
 public class GameUIManager : MonoBehaviour
 {
+    [SerializeField, Tooltip("共享动画时长与倍率")] private GameplayAnimationConfig animationConfig;
+
     [Header("颜料进度条设置")]
     [SerializeField] private RectTransform inkPanel;
     [SerializeField] private InkProgressBar redBar;
     [SerializeField] private InkProgressBar yellowBar;
     [SerializeField] private InkProgressBar blueBar;
-    [SerializeField, Min(0f), Tooltip("进度条换行秒数，设为 0 立即补位")]
-    private float rowMoveDuration = 0.18f;
 
     [Header("节点环设置")]
     [SerializeField] private NodeRingPanel nodeRingPanel;
@@ -17,11 +17,19 @@ public class GameUIManager : MonoBehaviour
     [SerializeField] private CompletePanel completePanel;
     internal CompletePanel Settlement => completePanel;
 
+    internal string InkConfigurationError()
+    {
+        if (animationConfig == null) return $"{name} 缺少 GameplayAnimation。";
+        string error = redBar != null ? redBar.ConfigurationError() : null;
+        if (error == null && yellowBar != null) error = yellowBar.ConfigurationError();
+        return error == null && blueBar != null ? blueBar.ConfigurationError() : error;
+    }
+
     private void Awake()
     {
         if (nodeRingPanel == null || !nodeRingPanel.HasReferences)
         {
-            Debug.LogWarning("节点环缺少底图、配置或节点模板及其图片引用，已跳过节点环刷新。", this);
+            Debug.LogWarning("节点环缺少底图、配置或节点模板及其图片或共享布局、动画引用，已跳过节点环刷新。", this);
             if (nodeRingPanel != null) nodeRingPanel.gameObject.SetActive(false);
             nodeRingPanel = null;
         }
@@ -111,7 +119,7 @@ public class GameUIManager : MonoBehaviour
             }
             slots[i] = slot--;
             moveStarts[i] = start;
-            if (animate && rowMoveDuration > 0f && start != target)
+            if (animate && animationConfig.ink.rowMoveDuration > 0f && start != target)
             {
                 row.anchoredPosition = start;
                 moving = true;
@@ -127,14 +135,14 @@ public class GameUIManager : MonoBehaviour
 
     private void OnDisable()
     {
-        if (moving) AdvanceRows(rowMoveDuration);
+        if (moving) AdvanceRows(animationConfig.ink.rowMoveDuration);
     }
 
     private void AdvanceRows(float deltaTime)
     {
         moveElapsed += deltaTime;
-        moving = moveElapsed < rowMoveDuration;
-        float t = moving ? Mathf.SmoothStep(0f, 1f, moveElapsed / rowMoveDuration) : 1f;
+        moving = moveElapsed < animationConfig.ink.rowMoveDuration;
+        float t = moving ? Mathf.SmoothStep(0f, 1f, moveElapsed / animationConfig.ink.rowMoveDuration) : 1f;
         for (int i = 0; i < inkRows.Length; i++)
         {
             if (slots[i] < 0 || inkRows[i] == null) continue;
